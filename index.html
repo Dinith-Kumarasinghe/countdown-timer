@@ -1364,7 +1364,426 @@ body.bd2 .footer{display:none}
 /* Compatibility with the existing BrainDock layout */
 body.bd2 .side-rail{display:none!important}
 
+
+
+/* ==========================================================
+   BrainDock Early Access glass modal
+   ========================================================== */
+.bd-early-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;
+  padding:9px 13px;border:1px solid var(--bd-edge);border-radius:12px;
+  background:rgba(255,255,255,.72);color:var(--bd-ink);font:700 11px 'Inter',sans-serif;
+  cursor:pointer;white-space:nowrap;transition:transform .25s var(--bd-ease),box-shadow .25s,background .25s;
+}
+.bd-early-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(49,72,160,.16)}
+.bd-early-btn{color:#fff;border-color:rgba(255,255,255,.35);background:linear-gradient(120deg,var(--bd-a),var(--bd-c) 55%,var(--bd-b));box-shadow:0 10px 24px -12px rgba(79,70,229,.75)}
+.bd-nav .bd-actions{gap:8px}
+@media(max-width:760px){.bd-early-btn{min-height:38px;padding:8px 10px;font-size:10px}.bd-early-btn{gap:5px}}
+@media(max-width:390px){.bd-early-btn .bd-early-label{display:none}.bd-actions{gap:5px!important}.bd-menu-btn{padding:8px 9px!important}}
+
+/* Dark theme overrides; light remains the default appearance. */
+body.bd2[data-bd-theme="dark"]{background:#080d1c;color:#e8edff}
+body.bd2[data-bd-theme="dark"]::before{background:radial-gradient(40% 35% at 15% 15%,rgba(79,70,229,.24),transparent 70%),radial-gradient(35% 35% at 85% 25%,rgba(14,165,233,.18),transparent 70%),radial-gradient(40% 40% at 55% 95%,rgba(139,92,246,.16),transparent 70%)}
+body.bd2[data-bd-theme="dark"] .bd-nav{background:rgba(9,15,34,.78);border-bottom-color:rgba(148,163,220,.14)}
+body.bd2[data-bd-theme="dark"] .bd-nav.is-scrolled{background:rgba(9,15,34,.92)}
+body.bd2[data-bd-theme="dark"] .bd-nav-brand,body.bd2[data-bd-theme="dark"] .bd-side-brand strong{color:#f4f6ff}
+body.bd2[data-bd-theme="dark"] .bd-link{color:#aab7d7}
+body.bd2[data-bd-theme="dark"] .bd-link:hover{background:rgba(129,140,248,.12);color:#c7d2fe}
+body.bd2[data-bd-theme="dark"] .bd-side{background:linear-gradient(180deg,rgba(12,19,42,.94),rgba(13,24,49,.9));border-right-color:rgba(148,163,220,.14)}
+body.bd2[data-bd-theme="dark"] .bd-side-brand span{color:#8fa1c9}
+body.bd2[data-bd-theme="dark"] .bd-side-nav a{color:#aab7d7}
+body.bd2[data-bd-theme="dark"] .bd-side-nav a em{background:#182344;color:#c7d2fe}
+body.bd2[data-bd-theme="dark"] .bd-side-nav a:hover{background:rgba(129,140,248,.12);color:#fff}
+body.bd2[data-bd-theme="dark"] .bd-side-nav a.is-active{color:#fff}
+body.bd2[data-bd-theme="dark"] .bd-menu-btn{background:rgba(22,33,65,.88);border-color:rgba(148,163,220,.2);color:#e4eaff}
+body.bd2[data-bd-theme="dark"] .bd-menu-list{background:rgba(13,22,46,.96);border-color:rgba(148,163,220,.2)}
+body.bd2[data-bd-theme="dark"] .bd-menu-list a{color:#dce5ff}
+body.bd2[data-bd-theme="dark"] .bd-menu-list a:hover{background:rgba(129,140,248,.16)}
+body.bd2[data-bd-theme="dark"] .bd-burger{background:#172344;border-color:rgba(148,163,220,.22)}
+body.bd2[data-bd-theme="dark"] .bd-burger i{background:#c7d2fe}
+body.bd2[data-bd-theme="dark"] .panel,body.bd2[data-bd-theme="dark"] .inspiration,body.bd2[data-bd-theme="dark"] .clock-wrap{background:rgba(15,24,49,.78);border-color:rgba(148,163,220,.16);box-shadow:0 24px 60px -24px rgba(0,0,0,.72),0 2px 8px rgba(0,0,0,.22)}
+body.bd2[data-bd-theme="dark"] h1.title{background-image:linear-gradient(100deg,#f4f6ff 5%,#a5b4fc 45%,#67e8f9 85%)}
+body.bd2[data-bd-theme="dark"] .kicker{background:rgba(20,31,61,.86);color:#c7d2fe;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+body.bd2[data-bd-theme="dark"] .fd-num{background:linear-gradient(180deg,#eef2ff,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.bd2[data-bd-theme="dark"] .group__label{color:#a5b4fc}
+body.bd2[data-bd-theme="dark"] .bd-footer{background:linear-gradient(135deg,#080f28,#111b43 55%,#073b5b);border:1px solid rgba(148,163,220,.12)}
+body.bd2[data-bd-theme="dark"] .bd-early-btn{color:#fff}
+body.bd2[data-bd-theme="dark"] .bd-modal-card{background:rgba(12,20,43,.82);border-color:rgba(167,185,255,.24);color:#eef2ff;box-shadow:0 35px 100px rgba(0,0,0,.55)}
+body.bd2[data-bd-theme="dark"] .bd-modal-eyebrow{color:#a5b4fc}
+body.bd2[data-bd-theme="dark"] .bd-modal-copy{color:#aebcda}
+
+/* Early Access dialog */
+.bd-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(10,17,39,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .32s,visibility .32s}
+.bd-modal.open{opacity:1;visibility:visible}
+.bd-modal-card{position:relative;width:min(440px,100%);padding:38px 30px 30px;text-align:center;overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.76);background:rgba(255,255,255,.72);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 35px 100px rgba(35,53,115,.28);transform:translateY(18px) scale(.97);transition:transform .45s var(--bd-ease)}
+.bd-modal.open .bd-modal-card{transform:none}
+.bd-modal-card::before{content:"";position:absolute;width:240px;height:240px;top:-150px;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.28),transparent 70%);pointer-events:none}
+.bd-modal-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:1px solid rgba(120,140,190,.2);border-radius:11px;background:rgba(255,255,255,.45);color:inherit;font-size:20px;cursor:pointer}
+.bd-modal-logo{position:relative;margin:0 auto 8px;font:800 clamp(30px,7vw,38px)/1.1 'Sora',sans-serif;letter-spacing:-.06em;color:#172554}
+.bd-modal-logo span{background:linear-gradient(120deg,#4f46e5,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.bd2[data-bd-theme="dark"] .bd-modal-logo{color:#f1f5ff}
+.bd-modal-eyebrow{position:relative;margin:16px 0 8px;font:800 9px 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#4f46e5}
+.bd-modal-title{position:relative;margin:0;font:800 clamp(23px,5vw,29px)/1.2 'Sora',sans-serif;letter-spacing:-.04em;color:inherit}
+.bd-modal-copy{position:relative;max-width:320px;margin:12px auto 24px;font:500 13px/1.7 'Inter',sans-serif;color:#5b6b8c}
+.bd-modal-enter{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:150px;padding:13px 25px;border:0;border-radius:14px;background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff;font:800 12px 'Inter',sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 14px 30px -12px rgba(79,70,229,.72);transition:transform .25s var(--bd-ease),box-shadow .25s}
+.bd-modal-enter:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(79,70,229,.82)}
+@media(prefers-reduced-motion:reduce){.bd-modal,.bd-modal-card,.bd-early-btn{transition:none}}
+
+
+/* Dark-mode contrast for the study tools and their controls. */
+body.bd2[data-bd-theme="dark"] .eyebrow,
+body.bd2[data-bd-theme="dark"] .resource-title,
+body.bd2[data-bd-theme="dark"] .todo-title,
+body.bd2[data-bd-theme="dark"] .calendar-heading{color:#dbeafe}
+body.bd2[data-bd-theme="dark"] .section-head span,
+body.bd2[data-bd-theme="dark"] .pomo-status,
+body.bd2[data-bd-theme="dark"] .pomo-bottom,
+body.bd2[data-bd-theme="dark"] .settings summary,
+body.bd2[data-bd-theme="dark"] .settings-form label,
+body.bd2[data-bd-theme="dark"] .sound-label,
+body.bd2[data-bd-theme="dark"] .quote-author,
+body.bd2[data-bd-theme="dark"] .quote-hint,
+body.bd2[data-bd-theme="dark"] .resource-intro,
+body.bd2[data-bd-theme="dark"] .todo-caption,
+body.bd2[data-bd-theme="dark"] .todo-summary,
+body.bd2[data-bd-theme="dark"] .calendar-subtitle,
+body.bd2[data-bd-theme="dark"] .calendar-legend span{color:#9fb0d0}
+body.bd2[data-bd-theme="dark"] .pomo-time,
+body.bd2[data-bd-theme="dark"] .quote-text{color:#e8efff}
+body.bd2[data-bd-theme="dark"] .modes,
+body.bd2[data-bd-theme="dark"] .medium-switch{background:rgba(7,14,32,.7);border-color:rgba(148,163,220,.17)}
+body.bd2[data-bd-theme="dark"] .mode,
+body.bd2[data-bd-theme="dark"] .medium-switch button,
+body.bd2[data-bd-theme="dark"] .todo-filter{color:#a9b8d6}
+body.bd2[data-bd-theme="dark"] .mode[aria-pressed="true"],
+body.bd2[data-bd-theme="dark"] .medium-switch button[aria-pressed="true"],
+body.bd2[data-bd-theme="dark"] .todo-filter[aria-pressed="true"]{background:#25365f;color:#dbeafe;border-color:rgba(129,140,248,.22)}
+body.bd2[data-bd-theme="dark"] .secondary,
+body.bd2[data-bd-theme="dark"] .quote-button{background:rgba(23,36,70,.8);border-color:rgba(148,163,220,.2);color:#c6d5f2}
+body.bd2[data-bd-theme="dark"] .secondary:hover,
+body.bd2[data-bd-theme="dark"] .quote-button:hover{background:#263960;color:#fff}
+body.bd2[data-bd-theme="dark"] .settings,
+body.bd2[data-bd-theme="dark"] .pomo-bottom,
+body.bd2[data-bd-theme="dark"] .todo-foot{border-color:rgba(148,163,220,.16)}
+body.bd2[data-bd-theme="dark"] .settings input[type="number"],
+body.bd2[data-bd-theme="dark"] .todo-input,
+body.bd2[data-bd-theme="dark"] .resource-search,
+body.bd2[data-bd-theme="dark"] .resource-select{background-color:#101b38;border-color:rgba(148,163,220,.2);color:#e5edff}
+body.bd2[data-bd-theme="dark"] .resource-search input{color:#e5edff}
+body.bd2[data-bd-theme="dark"] .resource-search input::placeholder,
+body.bd2[data-bd-theme="dark"] .todo-input::placeholder{color:#8194b8}
+body.bd2[data-bd-theme="dark"] .resource-select option{background:#101b38;color:#e5edff}
+body.bd2[data-bd-theme="dark"] .official-seal{background:rgba(30,64,110,.35);border-color:rgba(96,165,250,.25);color:#93c5fd}
+body.bd2[data-bd-theme="dark"] .resource-results-head{border-color:rgba(148,163,220,.15);color:#8fa4c8}
+body.bd2[data-bd-theme="dark"] .resource-results-head span:first-child{color:#a5b4fc}
+body.bd2[data-bd-theme="dark"] .resource-card{background:linear-gradient(145deg,rgba(23,38,73,.9),rgba(15,27,54,.9));border-color:rgba(148,163,220,.15)}
+body.bd2[data-bd-theme="dark"] .resource-card:hover{background:linear-gradient(145deg,#20365f,#172b50);border-color:rgba(129,140,248,.38)}
+body.bd2[data-bd-theme="dark"] .resource-card-title{color:#e0eaff}
+body.bd2[data-bd-theme="dark"] .resource-card-detail,
+body.bd2[data-bd-theme="dark"] .resource-note{color:#9aaccb}
+body.bd2[data-bd-theme="dark"] .resource-tag{background:rgba(31,49,88,.7);border-color:rgba(148,163,220,.16);color:#b5c5e3}
+body.bd2[data-bd-theme="dark"] .todo-ring:before{background:#172747}
+body.bd2[data-bd-theme="dark"] .todo-text{color:#d7e3fa}
+body.bd2[data-bd-theme="dark"] .todo-item{border-color:rgba(148,163,220,.13)}
+body.bd2[data-bd-theme="dark"] .todo-empty,
+body.bd2[data-bd-theme="dark"] .todo-foot{color:#9fb0d0}
+body.bd2[data-bd-theme="dark"] .calendar-grid{background:rgba(12,23,48,.72);border-color:rgba(148,163,220,.18)}
+body.bd2[data-bd-theme="dark"] .weekday{color:#93a8cc;border-color:rgba(148,163,220,.13)}
+body.bd2[data-bd-theme="dark"] .weekday.weekend{color:#93c5fd}
+body.bd2[data-bd-theme="dark"] .cal-day,
+body.bd2[data-bd-theme="dark"] .cal-blank{color:#c4d2ec;border-color:rgba(148,163,220,.12)}
+body.bd2[data-bd-theme="dark"] .cal-day:hover{background:#263b66;color:#fff}
+body.bd2[data-bd-theme="dark"] .bd-modal-close{background:rgba(26,42,78,.7);border-color:rgba(148,163,220,.2);color:#e8efff}
+
+
+
+/* Entry gate: the welcome card is the first screen, not a navbar pop-up. */
+body.bd-modal-open{overflow:hidden!important}
+.bd-modal{
+  z-index:9999;padding:24px;
+  background:radial-gradient(ellipse at 50% 10%,rgba(38,62,130,.45),transparent 58%),rgba(5,10,25,.86);
+  backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+.bd-modal-card{
+  width:min(490px,100%);padding:48px 38px 30px;border-radius:30px;
+  background:rgba(250,252,255,.96);border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 40px 120px rgba(0,0,0,.38),0 0 0 1px rgba(129,140,248,.12);
+}
+.bd-modal-mark{position:relative;display:grid;place-items:center;width:42px;height:42px;margin:0 auto 18px;border-radius:14px;color:#fff;font-size:18px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);box-shadow:0 10px 24px rgba(79,70,229,.28)}
+.bd-modal-logo{margin-bottom:10px;font-size:clamp(34px,7vw,42px);color:#14213f}
+.bd-modal-eyebrow{margin:16px 0 10px;color:#4658ad;font-size:9px;letter-spacing:.19em}
+.bd-modal-title{color:#14213f;font-size:clamp(25px,5vw,32px);line-height:1.18}
+.bd-modal-copy{max-width:335px;margin:14px auto 26px;color:#52627f;font-size:14px;line-height:1.75}
+.bd-modal-enter{min-width:190px;min-height:48px;padding:14px 24px;border-radius:14px;font-size:12px;letter-spacing:.025em}
+.bd-modal-footnote{position:relative;margin-top:23px;color:#8290a8;font:700 8px 'Inter',sans-serif;letter-spacing:.16em}
+.bd-modal.is-entry .bd-modal-close{display:none}
+.bd-modal:not(.is-entry) .bd-modal-close{display:block}
+@media(max-width:520px){
+  .bd-modal{padding:18px}
+  .bd-modal-card{padding:42px 23px 25px;border-radius:25px}
+  .bd-modal-copy{font-size:13px}
+  .bd-modal-footnote{font-size:7px;letter-spacing:.11em}
+}
+body.bd2[data-bd-theme="dark"] .bd-modal-card{background:rgba(13,22,47,.97);border-color:rgba(165,180,252,.24);color:#f3f6ff;box-shadow:0 40px 120px rgba(0,0,0,.62),0 0 0 1px rgba(129,140,248,.16)}
+body.bd2[data-bd-theme="dark"] .bd-modal-logo,
+body.bd2[data-bd-theme="dark"] .bd-modal-title{color:#f3f6ff}
+body.bd2[data-bd-theme="dark"] .bd-modal-eyebrow{color:#a5b4fc}
+body.bd2[data-bd-theme="dark"] .bd-modal-copy{color:#c2cde3}
+body.bd2[data-bd-theme="dark"] .bd-modal-footnote{color:#96a6c6}
+body.bd2[data-bd-theme="dark"] .bd-modal-close{background:#1b2b50;color:#f3f6ff}
+
+/* Stronger dark-theme contrast for small copy, labels, controls and figures. */
+body.bd2[data-bd-theme="dark"] .subtitle,
+body.bd2[data-bd-theme="dark"] .section-head span,
+body.bd2[data-bd-theme="dark"] .pomo-status,
+body.bd2[data-bd-theme="dark"] .pomo-bottom,
+body.bd2[data-bd-theme="dark"] .settings summary,
+body.bd2[data-bd-theme="dark"] .settings-form label,
+body.bd2[data-bd-theme="dark"] .sound-label,
+body.bd2[data-bd-theme="dark"] .quote-author,
+body.bd2[data-bd-theme="dark"] .quote-hint,
+body.bd2[data-bd-theme="dark"] .resource-intro,
+body.bd2[data-bd-theme="dark"] .resource-card-detail,
+body.bd2[data-bd-theme="dark"] .resource-note,
+body.bd2[data-bd-theme="dark"] .resource-tag,
+body.bd2[data-bd-theme="dark"] .todo-caption,
+body.bd2[data-bd-theme="dark"] .todo-summary,
+body.bd2[data-bd-theme="dark"] .todo-empty,
+body.bd2[data-bd-theme="dark"] .todo-empty small,
+body.bd2[data-bd-theme="dark"] .todo-foot,
+body.bd2[data-bd-theme="dark"] .calendar-subtitle,
+body.bd2[data-bd-theme="dark"] .calendar-legend span,
+body.bd2[data-bd-theme="dark"] .selected-weekday,
+body.bd2[data-bd-theme="dark"] .event-kind,
+body.bd2[data-bd-theme="dark"] .calendar-source,
+body.bd2[data-bd-theme="dark"] .footer-note,
+body.bd2[data-bd-theme="dark"] .footer-updated,
+body.bd2[data-bd-theme="dark"] .meta__chip,
+body.bd2[data-bd-theme="dark"] .group__label,
+body.bd2[data-bd-theme="dark"] .brand-tagline,
+body.bd2[data-bd-theme="dark"] .live-pill{color:#bdc9e2!important}
+body.bd2[data-bd-theme="dark"] .pomo-time,
+body.bd2[data-bd-theme="dark"] .todo-ring,
+body.bd2[data-bd-theme="dark"] .todo-foot strong,
+body.bd2[data-bd-theme="dark"] .day-number,
+body.bd2[data-bd-theme="dark"] .selected-date,
+body.bd2[data-bd-theme="dark"] .event-name,
+body.bd2[data-bd-theme="dark"] .resource-title,
+body.bd2[data-bd-theme="dark"] .todo-title,
+body.bd2[data-bd-theme="dark"] .calendar-heading{color:#edf3ff!important}
+body.bd2[data-bd-theme="dark"] .fd-num{background:linear-gradient(180deg,#fff 0%,#c7d2fe 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body.bd2[data-bd-theme="dark"] .meta__chip{background:rgba(25,39,72,.7);border:1px solid rgba(148,163,220,.18);border-radius:9px}
+body.bd2[data-bd-theme="dark"] .todo-ring:before{background:#132344}
+body.bd2[data-bd-theme="dark"] .resource-search,
+body.bd2[data-bd-theme="dark"] .todo-input,
+body.bd2[data-bd-theme="dark"] .settings input[type="number"],
+body.bd2[data-bd-theme="dark"] .resource-select,
+body.bd2[data-bd-theme="dark"] .cal-select{background-color:#101d3b!important;color:#f0f5ff!important;border-color:#35486e!important}
+body.bd2[data-bd-theme="dark"] .resource-search input,
+body.bd2[data-bd-theme="dark"] .todo-input,
+body.bd2[data-bd-theme="dark"] .settings input[type="number"]{color:#f0f5ff!important}
+body.bd2[data-bd-theme="dark"] .resource-search input::placeholder,
+body.bd2[data-bd-theme="dark"] .todo-input::placeholder{color:#a6b5d1!important;opacity:1}
+body.bd2[data-bd-theme="dark"] .resource-select option,
+body.bd2[data-bd-theme="dark"] .cal-select option{background:#101d3b;color:#f0f5ff}
+body.bd2[data-bd-theme="dark"] .resource-results-head{color:#b7c6e2;border-color:rgba(148,163,220,.22)}
+body.bd2[data-bd-theme="dark"] .resource-results-head span:first-child{color:#c4b5fd}
+body.bd2[data-bd-theme="dark"] .resource-card{background:linear-gradient(145deg,#17284b,#11213f)!important;border-color:rgba(148,163,220,.24)!important}
+body.bd2[data-bd-theme="dark"] .resource-card-title{color:#f0f5ff!important}
+body.bd2[data-bd-theme="dark"] .resource-card-detail,
+body.bd2[data-bd-theme="dark"] .resource-note{color:#becbe2!important}
+body.bd2[data-bd-theme="dark"] .resource-tag{background:#1b2c50;border-color:#35496f;color:#cbd8f0!important}
+body.bd2[data-bd-theme="dark"] .official-seal{background:#142a4d;border-color:#31547e;color:#bfdbfe}
+body.bd2[data-bd-theme="dark"] .todo-filter{color:#c0cde5}
+body.bd2[data-bd-theme="dark"] .todo-filter[aria-pressed="true"]{background:#263d68;color:#fff;border-color:#506a9a}
+body.bd2[data-bd-theme="dark"] .todo-text{color:#e5edff!important}
+body.bd2[data-bd-theme="dark"] .todo-item{border-color:rgba(148,163,220,.2)}
+body.bd2[data-bd-theme="dark"] .todo-delete{color:#b9c8e4}
+body.bd2[data-bd-theme="dark"] .todo-delete:hover{color:#fff;background:#70334a}
+body.bd2[data-bd-theme="dark"] .calendar-grid{background:#101d3a;border-color:#35496f}
+body.bd2[data-bd-theme="dark"] .calendar-details{background:linear-gradient(150deg,#17294c,#111f3d 78%);border-color:#35496f}
+body.bd2[data-bd-theme="dark"] .weekday{color:#b8c8e5;border-color:rgba(148,163,220,.22)}
+body.bd2[data-bd-theme="dark"] .weekday.weekend{color:#93c5fd}
+body.bd2[data-bd-theme="dark"] .cal-day,
+body.bd2[data-bd-theme="dark"] .cal-blank{color:#e0eaff;border-color:rgba(148,163,220,.19)}
+body.bd2[data-bd-theme="dark"] .cal-day.outside{color:#8092b3}
+body.bd2[data-bd-theme="dark"] .cal-day.weekend:not(.outside){color:#a5c8ff}
+body.bd2[data-bd-theme="dark"] .cal-day.has-holiday:not(.is-selected){background:rgba(20,184,166,.11)}
+body.bd2[data-bd-theme="dark"] .cal-day.is-selected{background:#294675;color:#fff}
+body.bd2[data-bd-theme="dark"] .cal-day.is-selected .day-number,
+body.bd2[data-bd-theme="dark"] .cal-day.has-poya .day-number{color:#bfdbfe}
+body.bd2[data-bd-theme="dark"] .event-card{background:#17294a;border-color:#35496f}
+body.bd2[data-bd-theme="dark"] .event-name{color:#edf3ff!important}
+body.bd2[data-bd-theme="dark"] .event-kind{color:#b7c6e2!important}
+body.bd2[data-bd-theme="dark"] .calendar-source a{color:#93c5fd;border-color:#49658f}
+body.bd2[data-bd-theme="dark"] .cal-nav{background:#192c50;color:#dbeafe;border-color:#3a5078}
+body.bd2[data-bd-theme="dark"] .cal-today{background:#1c355d;color:#bfdbfe;border-color:#456797}
+body.bd2[data-bd-theme="dark"] .quote-text{color:#f0f4ff!important}
+body.bd2[data-bd-theme="dark"] .quote-author{color:#c3d0e8!important}
+body.bd2[data-bd-theme="dark"] .quote-button{background:#1b2c50;color:#dbeafe;border-color:#3a5078}
+body.bd2[data-bd-theme="dark"] .bd-footer p{color:#d1dcf2}
+body.bd2[data-bd-theme="dark"] .bd-fbottom{color:#bdc9e2}
+body.bd2[data-bd-theme="dark"] .bd-side-card b{color:#fff}
+
+
+/* Final polish: visible Early Access badge and footer feedback action. */
+.bd-modal-badge{
+  position:relative;display:inline-flex;align-items:center;gap:8px;margin:3px auto 12px;
+  padding:7px 12px;border:1px solid rgba(79,70,229,.18);border-radius:999px;
+  background:rgba(79,70,229,.08);color:#4658ad;font:800 10px 'Inter',sans-serif;
+  letter-spacing:.035em;text-transform:none;
+}
+.bd-modal-badge-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0ea5e9);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.bd-footer a.bd-feedback-btn{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:9px;width:max-content;
+  margin-top:12px;padding:10px 14px!important;border:1px solid rgba(125,211,252,.38);
+  border-radius:12px;background:rgba(255,255,255,.1);color:#fff!important;
+  font:800 11px 'Inter',sans-serif;letter-spacing:.015em;text-decoration:none;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.bd-footer a.bd-feedback-btn:hover{
+  transform:translateY(-2px);background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.7);
+  box-shadow:0 10px 24px rgba(2,8,23,.16);color:#fff!important;
+}
+@media(max-width:520px){.bd-footer a.bd-feedback-btn{margin-top:10px}}
+
 </style>
+
+<style id="braindock-resource-desk-v2">
+.resource-tools{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0 2px}
+.resource-view-switch,.resource-tool-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.resource-view{display:inline-flex;align-items:center;gap:6px;min-height:33px;padding:7px 11px;border:1px solid #e1eaf8;border-radius:9px;background:#f7faff;color:#7187a7;font:600 9px 'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.resource-view:hover,.resource-reset:hover{border-color:#9fc4f3;color:#2563eb;background:#fff}
+.resource-view[aria-pressed="true"]{background:#eaf2ff;border-color:#bfd7fb;color:#2563eb;box-shadow:inset 0 0 0 1px rgba(37,99,235,.04)}
+.resource-view span{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#dceaff;color:#2563eb;font-size:8px}
+.resource-sort{min-width:118px}
+.resource-reset{min-height:33px;padding:7px 11px;border:1px solid #e1eaf8;border-radius:9px;background:#fff;color:#7589a6;font:600 9px 'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.resource-card{display:flex;align-items:center;gap:8px}
+.resource-card-main{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;text-decoration:none;color:inherit}
+.resource-card-main:focus-visible{outline:2px solid #3b82f6;outline-offset:3px;border-radius:8px}
+.resource-save{flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #e0eafa;border-radius:9px;background:#f5f9ff;color:#8aa0c0;font:700 16px/1 'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.resource-save:hover{border-color:#f4b4c6;background:#fff1f5;color:#e0527c;transform:translateY(-1px)}
+.resource-save[aria-pressed="true"]{border-color:#f4c1d0;background:#fff0f5;color:#d94675}
+.resource-reset-empty{margin-top:10px}
+.resource-empty p{margin:0}
+@media(max-width:600px){.resource-tools{align-items:stretch}.resource-view-switch{width:100%}.resource-view{flex:1;justify-content:center;padding:7px 8px;font-size:8px}.resource-tool-actions{width:100%;justify-content:space-between}.resource-tool-actions label{flex:1}.resource-sort{width:100%}.resource-reset{white-space:nowrap}.resource-card{gap:7px}.resource-card-main{gap:9px}.resource-save{flex-basis:29px;width:29px;height:29px}}
+body.bd2[data-bd-theme="dark"] .resource-view,body.bd2[data-bd-theme="dark"] .resource-reset{background:#142342;border-color:#35496f;color:#c1d0e9}
+body.bd2[data-bd-theme="dark"] .resource-view:hover,body.bd2[data-bd-theme="dark"] .resource-reset:hover{background:#1c3158;border-color:#607eae;color:#fff}
+body.bd2[data-bd-theme="dark"] .resource-view[aria-pressed="true"]{background:#263d68;border-color:#526fa1;color:#fff}
+body.bd2[data-bd-theme="dark"] .resource-view span{background:#314a78;color:#e1eaff}
+body.bd2[data-bd-theme="dark"] .resource-save{background:#17294c;border-color:#40577f;color:#b9c9e4}
+body.bd2[data-bd-theme="dark"] .resource-save:hover,body.bd2[data-bd-theme="dark"] .resource-save[aria-pressed="true"]{background:#482b45;border-color:#9b5674;color:#ffd2e0}
+</style>
+
+
+<style id="braindock-focus-liquid-clock">
+/* Focus room: emerald glass + liquid analog timer */
+body.bd2 .pomodoro{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(250,255,252,.92),rgba(237,250,242,.78));border-color:rgba(110,231,183,.34)}
+body.bd2 .pomodoro::before{content:"";position:absolute;width:270px;height:270px;right:-115px;top:-145px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.20),transparent 68%);pointer-events:none}
+body.bd2 .pomodoro .eyebrow{color:#168451}
+body.bd2 .pomodoro .section-head span{color:#668b78}
+body.bd2 .pomodoro .modes{background:rgba(221,245,230,.78);border-color:rgba(52,168,104,.13)}
+body.bd2 .pomodoro .mode{color:#668574}
+body.bd2 .pomodoro .mode[aria-pressed="true"]{background:linear-gradient(120deg,#16834d,#24b86c);color:#fff;box-shadow:0 8px 20px rgba(22,131,77,.22)}
+.timer-dial-shell{position:relative;width:min(100%,290px);aspect-ratio:1;margin:18px auto 8px;isolation:isolate;filter:drop-shadow(0 16px 25px rgba(22,163,74,.12))}
+.timer-dial{display:block;width:100%;height:100%;overflow:visible}
+.dial-aura{fill:rgba(74,222,128,.045);stroke:rgba(34,197,94,.10);stroke-width:1}
+.dial-bezel{fill:rgba(235,255,242,.68);stroke:rgba(52,168,104,.14);stroke-width:1.2}
+.dial-track-ring{fill:none;stroke:rgba(21,128,61,.10);stroke-width:5}
+.dial-progress-ring{fill:none;stroke:url(#dialRingGradient);stroke-width:5;stroke-linecap:round;stroke-dasharray:848.23;stroke-dashoffset:848.23;transform:rotate(-90deg);transform-origin:150px 150px;filter:url(#dialGlow);transition:stroke-dashoffset .25s linear}
+.dial-face{fill:rgba(226,249,234,.72);stroke:rgba(34,197,94,.14);stroke-width:1}
+.dial-liquid{transform:translateY(82px);transition:transform .28s linear}
+.dial-wave{transform-box:fill-box;transform-origin:center;animation:dialWaveDrift 7s linear infinite}
+.dial-wave-back{animation-duration:9s;opacity:.75}
+.dial-wave-front{animation-duration:6.5s}
+@keyframes dialWaveDrift{from{translate:0 0}to{translate:-48px 0}}
+.dial-glass{fill:rgba(239,255,244,.20);stroke:rgba(255,255,255,.58);stroke-width:1.4}
+.dial-ticks line{stroke:#6ca987;stroke-width:1.5;stroke-linecap:round;opacity:.65}
+.dial-ticks line.major{stroke:#16834d;stroke-width:2.4;opacity:.9}
+.dial-ticks text{fill:#397958;font:700 9px 'JetBrains Mono',monospace;text-anchor:middle;dominant-baseline:middle}
+.dial-hand line{stroke:#086c41;stroke-width:3.4;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(5,100,54,.22))}
+.dial-hand circle{fill:#0d8e54;stroke:#e7fff0;stroke-width:2}
+.dial-pivot{fill:#f2fff6;stroke:#16834d;stroke-width:2}
+.timer-center{position:absolute;z-index:2;left:50%;top:50%;width:70%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.timer-mode-label{font:800 8px 'Inter',sans-serif;letter-spacing:.2em;color:#287a50;text-transform:uppercase;margin-bottom:8px}
+.timer-center .pomo-time{margin:0;font:700 clamp(34px,5.3vw,46px)/1 'JetBrains Mono',monospace;letter-spacing:-2.8px;color:#123f2a;text-shadow:0 2px 12px rgba(255,255,255,.38);font-variant-numeric:tabular-nums}
+.timer-center-caption{margin-top:8px;color:#54836a;font:700 7px 'Inter',sans-serif;letter-spacing:.18em}
+body.bd2 .pomodoro .pomo-status{color:#648573;min-height:16px;margin:4px 0 14px}
+body.bd2 .pomodoro .track{height:4px;background:rgba(22,131,77,.10);margin:0 12px 19px}
+body.bd2 .pomodoro .track-fill{background:linear-gradient(90deg,#86efac,#16a34a);box-shadow:0 0 12px rgba(34,197,94,.25)}
+body.bd2 .pomodoro .start{background:linear-gradient(120deg,#16834d,#24b86c);border-color:rgba(22,131,77,.18);color:#fff;box-shadow:0 12px 24px -10px rgba(22,131,77,.5)}
+body.bd2 .pomodoro .secondary{background:rgba(239,252,243,.8);border-color:rgba(22,131,77,.16);color:#3c7656}
+body.bd2 .pomodoro .secondary:hover{background:#fff;color:#126b3d}
+body.bd2 .pomodoro .pomo-bottom{border-color:rgba(22,131,77,.13);color:#688b77}
+body.bd2 .pomodoro .dots span{background:rgba(22,131,77,.15)}
+body.bd2 .pomodoro .dots span.done{background:#16a34a;box-shadow:0 0 8px rgba(22,163,74,.36)}
+.timer-settings{margin-top:19px!important;border:1px solid rgba(52,168,104,.16)!important;border-radius:16px;background:rgba(236,250,241,.55);overflow:hidden}
+.timer-settings>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:13px 14px;color:#286647!important;cursor:pointer;font:700 11px 'Inter',sans-serif}
+.timer-settings>summary::-webkit-details-marker{display:none}
+.settings-summary-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#dcfce7,#bbf7d0);color:#15803d;font-size:15px}
+.settings-summary-copy{display:flex;flex-direction:column;gap:3px;flex:1}
+.settings-summary-copy strong{font-size:11px;color:#236642}
+.settings-summary-copy small{font-size:9px;font-weight:500;color:#779783}
+.settings-chevron{font-size:19px;color:#4c956a;transition:transform .25s}
+.timer-settings[open] .settings-chevron{transform:rotate(180deg)}
+.settings-panel{padding:16px 14px 14px;border-top:1px solid rgba(52,168,104,.13);animation:settingsReveal .28s ease both}
+@keyframes settingsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.settings-panel-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:13px}
+.settings-overline{font:800 7px 'Inter',sans-serif;letter-spacing:.18em;color:#439267}
+.settings-panel-head h3{margin:4px 0 0;color:#194c31;font:700 15px 'Sora',sans-serif;letter-spacing:-.5px}
+.settings-local-badge{padding:6px 8px;border-radius:99px;background:rgba(34,197,94,.09);color:#43815b;font:600 7px 'Inter',sans-serif;white-space:nowrap}
+.settings-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.settings-preset{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;border:1px solid rgba(52,168,104,.16);border-radius:11px;background:rgba(255,255,255,.64);color:#47785a;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.settings-preset:hover,.settings-preset.is-selected{transform:translateY(-1px);border-color:rgba(22,163,74,.48);background:#f3fff6}
+.settings-preset span{font:600 9px 'Inter',sans-serif}
+.settings-preset strong{font:700 8px 'JetBrains Mono',monospace;color:#16834d}
+.timer-settings .settings-form{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.timer-settings .settings-form label{display:flex;flex-direction:column;gap:8px;padding:10px 9px;border:1px solid rgba(52,168,104,.14);border-radius:11px;background:rgba(255,255,255,.58);color:#548168;font:700 8px 'Inter',sans-serif;letter-spacing:.01em}
+.timer-settings .settings-form input[type=number]{width:100%;margin:0;padding:9px 7px;border:1px solid rgba(52,168,104,.18);border-radius:8px;background:#f7fff9;color:#174b30;text-align:center;font:700 17px 'JetBrains Mono',monospace;outline:none;box-shadow:inset 0 1px 2px rgba(22,101,52,.04)}
+.timer-settings .settings-form input:focus{border-color:#22a45e;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.timer-settings .settings-save{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:42px;margin-top:2px;padding:10px 14px;border:0;border-radius:10px;background:linear-gradient(120deg,#147a46,#20ad65);color:#fff;font:700 10px 'Inter',sans-serif;box-shadow:0 10px 20px -12px rgba(22,131,77,.65);cursor:pointer}
+.timer-settings .settings-save:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.timer-settings .settings-sound{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:11px 10px;border:1px solid rgba(52,168,104,.13);border-radius:11px;background:rgba(255,255,255,.5);cursor:pointer}
+.settings-sound .sound-copy{display:flex;flex-direction:column;gap:3px;flex:1}
+.settings-sound .sound-copy strong{color:#316b49;font:700 9px 'Inter',sans-serif}
+.settings-sound .sound-copy small{color:#7a9a84;font:500 8px 'Inter',sans-serif}
+.settings-sound input{position:absolute;opacity:0;width:1px;height:1px}
+.sound-switch{position:relative;width:34px;height:19px;border-radius:99px;background:#c5d9ca;transition:background .2s;flex:0 0 auto}
+.sound-switch:after{content:"";position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.settings-sound input:checked+.sound-switch{background:#16a34a}
+.settings-sound input:checked+.sound-switch:after{transform:translateX(15px)}
+.settings-sound input:focus-visible+.sound-switch{outline:3px solid rgba(34,197,94,.25);outline-offset:2px}
+.bd-footer#about{scroll-margin-top:calc(var(--bd-nav) + 14px)}
+/* About destination in the fixed navbar and footer */
+@media(max-width:700px){.timer-dial-shell{width:min(100%,275px)}.timer-settings .settings-form{grid-template-columns:1fr 1fr}.timer-settings .settings-form label:first-child{grid-column:1/-1}.settings-panel-head{align-items:flex-start;flex-direction:column}.settings-presets{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.dial-wave,.settings-panel{animation:none!important}.dial-liquid,.dial-progress-ring{transition:none!important}}
+body.bd2[data-bd-theme="dark"] .pomodoro{background:linear-gradient(145deg,rgba(9,35,27,.96),rgba(8,48,34,.86));border-color:rgba(74,222,128,.22)}
+body.bd2[data-bd-theme="dark"] .pomodoro .section-head span,
+body.bd2[data-bd-theme="dark"] .pomodoro .pomo-status,
+body.bd2[data-bd-theme="dark"] .pomodoro .pomo-bottom{color:#a5d6b7}
+body.bd2[data-bd-theme="dark"] .pomodoro .modes{background:rgba(4,27,20,.75);border-color:rgba(74,222,128,.16)}
+body.bd2[data-bd-theme="dark"] .pomodoro .mode{color:#a4cbb1}
+body.bd2[data-bd-theme="dark"] .pomodoro .mode[aria-pressed="true"]{color:#fff}
+body.bd2[data-bd-theme="dark"] .dial-bezel{fill:rgba(8,42,29,.9);stroke:rgba(74,222,128,.24)}
+body.bd2[data-bd-theme="dark"] .dial-face{fill:rgba(8,50,32,.8);stroke:rgba(74,222,128,.22)}
+body.bd2[data-bd-theme="dark"] .dial-ticks line{stroke:#86cda1}
+body.bd2[data-bd-theme="dark"] .dial-ticks line.major,body.bd2[data-bd-theme="dark"] .dial-ticks text{stroke:#8ce5a9;fill:#b7f7ca}
+body.bd2[data-bd-theme="dark"] .timer-mode-label{color:#a7e9bd}
+body.bd2[data-bd-theme="dark"] .timer-center .pomo-time{color:#eaffef;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+body.bd2[data-bd-theme="dark"] .timer-center-caption{color:#a5d6b7}
+body.bd2[data-bd-theme="dark"] .timer-settings{background:rgba(5,35,24,.72);border-color:rgba(74,222,128,.2)!important}
+body.bd2[data-bd-theme="dark"] .timer-settings>summary,body.bd2[data-bd-theme="dark"] .settings-summary-copy strong{color:#c3f6d2!important}
+body.bd2[data-bd-theme="dark"] .settings-summary-copy small,body.bd2[data-bd-theme="dark"] .settings-overline{color:#8eb99c}
+body.bd2[data-bd-theme="dark"] .settings-panel-head h3{color:#e1ffeb}
+body.bd2[data-bd-theme="dark"] .settings-local-badge{background:rgba(34,197,94,.13);color:#bbf7d0}
+body.bd2[data-bd-theme="dark"] .settings-preset,body.bd2[data-bd-theme="dark"] .timer-settings .settings-form label,body.bd2[data-bd-theme="dark"] .timer-settings .settings-sound{background:rgba(10,49,33,.78);border-color:rgba(74,222,128,.18);color:#b9e5c7}
+body.bd2[data-bd-theme="dark"] .settings-preset strong,body.bd2[data-bd-theme="dark"] .settings-sound .sound-copy strong{color:#a7f3c0}
+body.bd2[data-bd-theme="dark"] .timer-settings .settings-form input[type=number]{background:#092719;border-color:rgba(74,222,128,.25);color:#eaffef}
+body.bd2[data-bd-theme="dark"] .settings-sound .sound-copy small{color:#9cc5a9}
+body.bd2[data-bd-theme="dark"] .pomodoro .secondary{background:rgba(9,49,32,.9);border-color:rgba(74,222,128,.24);color:#c4f6d4}
+body.bd2[data-bd-theme="dark"] .pomodoro .pomo-bottom{border-color:rgba(74,222,128,.18)}
+</style>
+
 </head>
 <body>
 
@@ -1449,12 +1868,50 @@ body.bd2 .side-rail{display:none!important}
 <section class="pomodoro panel" aria-labelledby="pomoTitle">
 <div class="section-head"><h2 id="pomoTitle" class="eyebrow">01 / FOCUS ROOM</h2><span>One session at a time</span></div>
 <div class="modes" role="group" aria-label="Timer mode"><button class="mode" data-mode="focus" aria-pressed="true">Focus</button><button class="mode" data-mode="short" aria-pressed="false">Short break</button><button class="mode" data-mode="long" aria-pressed="false">Long break</button></div>
-<div class="pomo-time" id="pomoTime" role="timer" aria-label="Focus time remaining">25:00</div>
+<div class="timer-dial-shell" aria-label="Analog focus timer">
+  <svg class="timer-dial" viewBox="0 0 300 300" role="img" aria-label="Circular countdown dial">
+    <defs>
+      <linearGradient id="dialRingGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".48" stop-color="#22c55e"/><stop offset="1" stop-color="#047857"/></linearGradient>
+      <linearGradient id="dialLiquidGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac" stop-opacity=".82"/><stop offset="1" stop-color="#059669" stop-opacity=".96"/></linearGradient>
+      <linearGradient id="dialLiquidBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7f3d0" stop-opacity=".48"/><stop offset="1" stop-color="#10b981" stop-opacity=".62"/></linearGradient>
+      <clipPath id="dialLiquidClip"><circle cx="150" cy="150" r="79"/></clipPath>
+      <filter id="dialGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle class="dial-aura" cx="150" cy="150" r="145"/>
+    <circle class="dial-bezel" cx="150" cy="150" r="138"/>
+    <circle class="dial-track-ring" cx="150" cy="150" r="135"/>
+    <circle class="dial-progress-ring" id="pomoDialProgress" cx="150" cy="150" r="135"/>
+    <circle class="dial-face" cx="150" cy="150" r="111"/>
+    <g class="dial-liquid" id="pomoLiquidGroup" clip-path="url(#dialLiquidClip)">
+      <rect x="68" y="68" width="164" height="164" fill="#0b3b2c" opacity=".055"/>
+      <path class="dial-wave dial-wave-back" d="M42 145 C67 126 92 164 117 145 S167 126 192 145 S242 164 267 145 V245 H42Z" fill="url(#dialLiquidBack)"/>
+      <path class="dial-wave dial-wave-front" d="M42 154 C67 135 92 173 117 154 S167 135 192 154 S242 173 267 154 V245 H42Z" fill="url(#dialLiquidGradient)"/>
+    </g>
+    <circle class="dial-glass" cx="150" cy="150" r="79"/>
+    <g id="pomoDialTicks" class="dial-ticks"></g>
+    <g id="pomoDialHand" class="dial-hand" transform="rotate(-90 150 150)"><line x1="150" y1="150" x2="150" y2="58"/><circle cx="150" cy="150" r="6"/></g>
+    <circle class="dial-pivot" cx="150" cy="150" r="4"/>
+  </svg>
+  <div class="timer-center"><span id="pomoDialMode" class="timer-mode-label">FOCUS SESSION</span><div class="pomo-time" id="pomoTime" role="timer" aria-label="Focus time remaining">25:00</div><span class="timer-center-caption" id="timerCenterCaption">TIME REMAINING</span></div>
+</div>
 <p class="pomo-status" id="pomoStatus" role="status">A little focus goes a long way.</p>
 <div class="track" aria-hidden="true"><div class="track-fill" id="pomoProgress"></div></div>
 <div class="timer-actions"><button class="secondary" id="pomoReset" aria-label="Reset current timer">↺ Reset</button><button class="start" id="pomoStart">▶ Start focus</button></div>
 <div class="pomo-bottom"><span id="sessionCount">0 focus sessions completed</span><div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
-<details class="settings"><summary>Timer settings</summary><form class="settings-form" id="pomoSettings"><label>Focus · min<input type="number" id="focusMinutes" min="1" max="180" value="25" required></label><label>Short · min<input type="number" id="shortMinutes" min="1" max="60" value="5" required></label><label>Long · min<input type="number" id="longMinutes" min="1" max="120" value="15" required></label><button class="secondary" type="submit">Save & reset timer</button></form><label class="sound-label"><input type="checkbox" id="soundEnabled" checked> Completion sound</label></details>
+<details class="settings timer-settings">
+  <summary><span class="settings-summary-icon" aria-hidden="true">⚙</span><span class="settings-summary-copy"><strong id="timerSettingsTitle">Timer settings</strong><small id="timerSettingsSub">Set a rhythm that works for you</small></span><span class="settings-chevron" aria-hidden="true">⌄</span></summary>
+  <div class="settings-panel">
+    <div class="settings-panel-head"><div><span class="settings-overline">YOUR SESSION RHYTHM</span><h3>Build your focus cycle</h3></div><span class="settings-local-badge">Saved on this device</span></div>
+    <div class="settings-presets" aria-label="Quick timer presets"><button type="button" class="settings-preset" data-timer-preset="classic"><span>Classic</span><strong>25 / 5 / 15</strong></button><button type="button" class="settings-preset" data-timer-preset="deep"><span>Deep work</span><strong>50 / 10 / 20</strong></button></div>
+    <form class="settings-form" id="pomoSettings">
+      <label>Focus · min<input type="number" id="focusMinutes" min="1" max="180" value="25" required></label>
+      <label>Short · min<input type="number" id="shortMinutes" min="1" max="60" value="5" required></label>
+      <label>Long · min<input type="number" id="longMinutes" min="1" max="120" value="15" required></label>
+      <button class="settings-save" type="submit"><span aria-hidden="true">✓</span> <span id="timerSaveLabel">Save timer settings</span></button>
+    </form>
+    <label class="sound-label settings-sound"><span class="sound-copy"><strong>Completion sound</strong><small>A gentle chime when a session ends</small></span><input type="checkbox" id="soundEnabled" checked><span class="sound-switch" aria-hidden="true"></span></label>
+  </div>
+</details>
 </section>
   <section class="inspiration" id="inspiration" aria-labelledby="inspirationTitle">
     <div class="inspiration__top">
@@ -1482,6 +1939,17 @@ body.bd2 .side-rail{display:none!important}
   <div class="resource-head"><div><p class="eyebrow">02 / A/L SCIENCE RESOURCE FINDER</p><h2 class="resource-title" id="resourceTitle">Your A/L science resource desk.</h2><p class="resource-intro">Search a curated collection of official Sri Lankan study materials in Sinhala and English.</p></div><span class="official-seal">OFFICIAL SOURCES</span></div>
   <form class="resource-search" id="resourceSearch" role="search"><label class="sr-only" for="resourceQuery">Search A/L study materials</label><span class="search-icon" aria-hidden="true">⌕</span><input id="resourceQuery" type="search" autocomplete="off" placeholder="Try Biology, Physics practical, chemistry, past papers…"><button class="resource-submit" type="submit">Search <span aria-hidden="true">↗</span></button></form>
   <div class="resource-filters"><label><span class="sr-only">Subject</span><select id="resourceSubject" class="resource-select"><option value="all">All science subjects</option><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option></select></label><label><span class="sr-only">Resource type</span><select id="resourceType" class="resource-select"><option value="all">All materials</option><option value="papers">Past papers</option><option value="practical">Practical guides</option><option value="books">Resource books</option><option value="syllabus">Syllabus & guides</option></select></label><div class="medium-switch" role="group" aria-label="Language of materials"><button type="button" data-medium="all" aria-pressed="true">All</button><button type="button" data-medium="si" aria-pressed="false">සිංහල</button><button type="button" data-medium="en" aria-pressed="false">English</button></div></div>
+  <div class="resource-tools">
+    <div class="resource-view-switch" role="group" aria-label="Resource library views">
+      <button class="resource-view" type="button" data-resource-view="all" aria-pressed="true" id="resourceViewAll">All resources</button>
+      <button class="resource-view" type="button" data-resource-view="saved" aria-pressed="false" id="resourceViewSaved">Saved <span id="resourceSavedCount">0</span></button>
+      <button class="resource-view" type="button" data-resource-view="recent" aria-pressed="false" id="resourceViewRecent">Recently opened</button>
+    </div>
+    <div class="resource-tool-actions">
+      <label><span class="sr-only">Sort resources</span><select class="resource-select resource-sort" id="resourceSort"><option value="default">Recommended</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label>
+      <button class="resource-reset" id="resourceReset" type="button">Reset filters</button>
+    </div>
+  </div>
   <div class="resource-results-head"><span id="resourceCount" role="status">Official study materials</span><span>Opens the source destination ↗</span></div>
   <div class="resource-results" id="resourceResults"></div>
   <p class="resource-note" id="resourceNote">Handbook editions can differ. Check the syllabus year printed inside each document.</p>
@@ -1525,7 +1993,7 @@ body.bd2 .side-rail{display:none!important}
     <span class="footer-note">Stay present. Keep becoming.</span>
     <a class="bd-channel-link" href="https://t.me/BrainDock" target="_blank" rel="noopener noreferrer"><span id="bdChannelTitle">BrainDock Official Telegram Channel</span><span aria-hidden="true"> ↗</span></a>
     <div class="credit-pill"><span class="spark">✦</span><span id="bdCreditLabel">Developed and Designed by</span><a class="credit-link" href="https://t.me/DinithKumarasinghe" target="_blank" rel="noopener noreferrer"><svg class="bd-telegram-inline" viewBox="0 0 24 24" aria-label="Telegram"><path d="M21.8 4.3 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L6.6 14.1 2 12.7c-1-.3-1-1 .2-1.5L20.3 4c.8-.3 1.7.2 1.5.3Z"/></svg> Dinith Kumarasinghe</a></div>
-    <span class="footer-updated">Last Updated 03rd December 2026</span>
+    <span class="footer-updated">Last Updated 07th December 2026</span>
   </div>
 </main>
 
@@ -2326,14 +2794,31 @@ const KEY='until.pomodoro.v1', $=id=>document.getElementById(id);
 const labels={focus:'Focus',short:'Short break',long:'Long break'};
 let state={mode:'focus',durations:{focus:25,short:5,long:15},remaining:1500000,running:false,endAt:null,completed:0,sound:true};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v && labels[v.mode] && ['focus','short','long'].every(k=>Number.isInteger(v.durations?.[k])&&v.durations[k]>=1&&v.durations[k]<={focus:180,short:60,long:120}[k]) && Number.isFinite(v.remaining)&&v.remaining>=0&&v.remaining<=v.durations[v.mode]*60000&&Number.isInteger(v.completed)&&v.completed>=0&&typeof v.running==='boolean'&&(!v.running||Number.isFinite(v.endAt))){state={...state,...v};}}catch(e){}
-let audio=null,notice='',lastTitle='';
+let audio=null,notice='',lastTitle='',lastDialDuration=0;
+const dialCircumference=2*Math.PI*135;
+const svgNS='http://www.w3.org/2000/svg';
+function makeSvg(name,attrs){const node=document.createElementNS(svgNS,name);Object.keys(attrs||{}).forEach(k=>node.setAttribute(k,attrs[k]));return node;}
+function buildDialScale(minutes){
+  const group=$('pomoDialTicks');if(!group)return;group.replaceChildren();
+  for(let i=0;i<60;i++){
+    const angle=(-90+i*6)*Math.PI/180,major=i%12===0;
+    const r1=major?115:120,r2=128;
+    const line=makeSvg('line',{x1:(150+Math.cos(angle)*r1).toFixed(2),y1:(150+Math.sin(angle)*r1).toFixed(2),x2:(150+Math.cos(angle)*r2).toFixed(2),y2:(150+Math.sin(angle)*r2).toFixed(2),class:major?'major':'minor'});
+    group.appendChild(line);
+  }
+  for(let i=0;i<5;i++){
+    const angle=(-90+i*72)*Math.PI/180,r=101,value=Math.round(minutes*i/5);
+    const label=makeSvg('text',{x:(150+Math.cos(angle)*r).toFixed(2),y:(150+Math.sin(angle)*r).toFixed(2)});
+    label.textContent=String(value);group.appendChild(label);
+  }
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function unlockAudio(){if(!state.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(e){}}
 function chime(){if(!state.sound||!audio)return;try{[0,.24,.48].forEach((delay,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type='sine';o.frequency.value=[523.25,659.25,783.99][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.6);});}catch(e){}}
 function timeLeft(){return state.running?Math.max(0,state.endAt-Date.now()):state.remaining;}
 function choose(mode){state.mode=mode;state.running=false;state.endAt=null;state.remaining=state.durations[mode]*60000;save();render();}
 function finish(){const old=state.mode;state.running=false;if(old==='focus')state.completed++;notice=old==='focus'?'Session complete. You earned a break.':'Break complete. Ready for a fresh start?';chime();choose(old==='focus'?(state.completed%4===0?'long':'short'):'focus');}
-function render(){const si=window.BRAINDOCK_LANG==='si';const modeName=si?{focus:'අවධානය',short:'කෙටි විවේකය',long:'දිගු විවේකය'}[state.mode]:labels[state.mode];const left=timeLeft(),seconds=Math.ceil(left/1000),time=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('pomoTime').textContent=time;$('pomoTime').setAttribute('aria-label',si?modeName+' · '+Math.floor(seconds/60)+' මිනිත්තු '+seconds%60+' තත්පර ඉතිරියි':labels[state.mode]+', '+Math.floor(seconds/60)+' minutes '+seconds%60+' seconds remaining');$('pomoProgress').style.width=Math.min(100,Math.max(0,100*(1-left/(state.durations[state.mode]*60000))))+'%';$('pomoStart').textContent=state.running?(si?'Ⅱ විරාමය':'Ⅱ Pause'):(state.remaining<state.durations[state.mode]*60000?(si?'▶ නැවත අරඹන්න':'▶ Resume'):(si?'▶ '+(state.mode==='focus'?'අවධානය':'විවේකය')+' අරඹන්න':'▶ Start '+(state.mode==='focus'?'focus':'break')));const status=notice||(state.running?(si?(state.mode==='focus'?'මේ මොහොතේ, මේ කාර්යයට අවධානය දෙන්න.':'හුස්මක් ගන්න. ටිකක් ඇවිදින්න. නැවත එන්න.'):(state.mode==='focus'?'Just this moment. Just this task.':'Breathe. Stretch. Come back refreshed.')):(si?'ටිකක් අවධානය දුන්නත් ලොකු වෙනසක්.':'A little focus goes a long way.'));if($('pomoStatus').textContent!==status)$('pomoStatus').textContent=status;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));$('sessionCount').textContent=si?state.completed+' අවධානයේ වාර සම්පූර්ණයි':state.completed+' focus session'+(state.completed===1?'':'s')+' completed';const dots=state.completed%4 || (state.completed?4:0);document.querySelectorAll('.dots span').forEach((d,i)=>d.classList.toggle('done',i<dots));const title=state.running?time+' · '+modeName+' | BrainDock':'BrainDock • '+(si?'අධ්‍යාපන වේදිකාව':'The Education Platform');if(title!==lastTitle){document.title=title;lastTitle=title;}}
+function render(){const si=window.BRAINDOCK_LANG==='si';const modeName=si?{focus:'අවධානය',short:'කෙටි විවේකය',long:'දිගු විවේකය'}[state.mode]:labels[state.mode];const left=timeLeft(),seconds=Math.ceil(left/1000),time=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');const total=state.durations[state.mode]*60000,progress=Math.min(1,Math.max(0,1-left/total));$('pomoTime').textContent=time;$('pomoTime').setAttribute('aria-label',si?modeName+' · '+Math.floor(seconds/60)+' මිනිත්තු '+seconds%60+' තත්පර ඉතිරියි':labels[state.mode]+', '+Math.floor(seconds/60)+' minutes '+seconds%60+' seconds remaining');$('pomoProgress').style.width=(progress*100)+'%';if(lastDialDuration!==state.durations[state.mode]){buildDialScale(state.durations[state.mode]);lastDialDuration=state.durations[state.mode];}const ring=$('pomoDialProgress');if(ring)ring.style.strokeDashoffset=String(dialCircumference*(1-progress));const hand=$('pomoDialHand');if(hand)hand.setAttribute('transform','rotate('+(-90+360*progress)+' 150 150)');const liquid=$('pomoLiquidGroup');if(liquid)liquid.style.transform='translateY('+(82-164*progress)+'px)';const dialMode=$('pomoDialMode');if(dialMode)dialMode.textContent=si?modeName+' සැසිය':modeName.toUpperCase()+' SESSION';$('pomoStart').textContent=state.running?(si?'Ⅱ විරාමය':'Ⅱ Pause'):(state.remaining<total?(si?'▶ නැවත අරඹන්න':'▶ Resume'):(si?'▶ '+(state.mode==='focus'?'අවධානය':'විවේකය')+' අරඹන්න':'▶ Start '+(state.mode==='focus'?'focus':'break')));const status=notice||(state.running?(si?(state.mode==='focus'?'මේ මොහොතේ, මේ කාර්යයට අවධානය දෙන්න.':'හුස්මක් ගන්න. ටිකක් ඇවිදින්න. නැවත එන්න.'):(state.mode==='focus'?'Just this moment. Just this task.':'Breathe. Stretch. Come back refreshed.')):(si?'ටිකක් අවධානය දුන්නත් ලොකු වෙනසක්.':'A little focus goes a long way.'));if($('pomoStatus').textContent!==status)$('pomoStatus').textContent=status;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));$('sessionCount').textContent=si?state.completed+' අවධානයේ වාර සම්පූර්ණයි':state.completed+' focus session'+(state.completed===1?'':'s')+' completed';const dots=state.completed%4 || (state.completed?4:0);document.querySelectorAll('.dots span').forEach((d,i)=>d.classList.toggle('done',i<dots));const title=state.running?time+' · '+modeName+' | BrainDock':'BrainDock • '+(si?'අධ්‍යාපන වේදිකාව':'The Education Platform');if(title!==lastTitle){document.title=title;lastTitle=title;}}
 function tick(){if(state.running&&timeLeft()<=0)finish();else render();}
 $('pomoStart').addEventListener('click',()=>{unlockAudio();if(state.running&&timeLeft()<=0){finish();return;}notice='';if(state.running){state.remaining=timeLeft();state.running=false;state.endAt=null;notice='Paused. Take your time.';}else{state.endAt=Date.now()+state.remaining;state.running=true;}save();render();});
 $('pomoReset').addEventListener('click',()=>{notice='Timer reset. A fresh start.';choose(state.mode);});
@@ -2341,7 +2826,9 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 for(const k of Object.keys(labels))$(k+'Minutes').value=state.durations[k];
 $('soundEnabled').checked=state.sound;
 $('soundEnabled').addEventListener('change',e=>{state.sound=e.target.checked;unlockAudio();save();});
-$('pomoSettings').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;for(const k of Object.keys(labels))state.durations[k]=Number($(k+'Minutes').value);notice='Settings saved. Ready when you are.';choose(state.mode);});
+document.querySelectorAll('[data-timer-preset]').forEach(button=>button.addEventListener('click',()=>{const preset=button.dataset.timerPreset==='deep'?[50,10,20]:[25,5,15];['focus','short','long'].forEach((key,i)=>$(key+'Minutes').value=preset[i]);document.querySelectorAll('[data-timer-preset]').forEach(b=>b.classList.toggle('is-selected',b===button));}));
+document.querySelectorAll('#pomoSettings input[type=number]').forEach(input=>input.addEventListener('input',()=>document.querySelectorAll('.settings-preset').forEach(b=>b.classList.remove('is-selected'))));
+$('pomoSettings').addEventListener('submit',e=>{e.preventDefault();if(!e.target.reportValidity())return;for(const k of Object.keys(labels))state.durations[k]=Number($(k+'Minutes').value);notice=window.BRAINDOCK_LANG==='si'?'සැකසුම් සුරැකුණා. සූදානම් වූ විට අරඹන්න.':'Settings saved. Ready when you are.';choose(state.mode);lastDialDuration=0;render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 window.addEventListener('pagehide',save);
 tick();window.bdRenderPomodoro=render;setInterval(tick,250);
@@ -2398,11 +2885,85 @@ $('calPrev').addEventListener('click',()=>shift(-1));$('calNext').addEventListen
 'use strict';
 const MATERIALS=[{"id":"doe-papers","en":"A/L past papers & marking schemes","si":"උසස් පෙළ පසුගිය ප්‍රශ්න පත්‍ර සහ ලකුණු ක්‍රම","detail_en":"Department of Examinations · Official downloads directory for past papers, prototype questions, marking schemes and evaluation reports.","detail_si":"විභාග දෙපාර්තමේන්තුව · පසුගිය ප්‍රශ්න පත්‍ර, ආදර්ශ ප්‍රශ්න, ලකුණු දීමේ ක්‍රම සහ ඇගයීම් වාර්තා සඳහා නිල බාගත කිරීම්.","url":"https://www.doenets.lk/downloads","subjects":["all"],"type":"papers","medium":"both","tags":"past paper papers marking scheme evaluation report biology chemistry physics අ.පො.ස. ප්‍රශ්න පත්‍ර ලකුණු ක්‍රම ඇගයීම් වාර්තා"},{"id":"nie-si","en":"NIE A/L materials · Sinhala","si":"NIE උසස් පෙළ සම්පත් · සිංහල","detail_en":"Official NIE Sinhala catalogue · Biology, Chemistry and Physics practical manuals plus other listed learning materials.","detail_si":"NIE සිංහල නිල නාමාවලිය · ජීව විද්‍යාව, රසායන විද්‍යාව සහ භෞතික විද්‍යාව ප්‍රායෝගික අත්පොත් සහ අනෙකුත් ඉගෙනුම් සම්පත්.","url":"https://www.nie.lk/showom2","subjects":["all"],"type":"books","medium":"si","tags":"biology chemistry physics resource materials handbook practical ජීව විද්‍යාව රසායන විද්‍යාව භෞතික විද්‍යාව සම්පත් පොත් ප්‍රායෝගික"},{"id":"nie-en","en":"NIE A/L materials · English","si":"NIE උසස් පෙළ සම්පත් · ඉංග්‍රීසි","detail_en":"Official NIE English catalogue · Biology, Chemistry and Physics handbooks and subject resource books.","detail_si":"NIE ඉංග්‍රීසි නිල නාමාවලිය · ජීව විද්‍යාව, රසායන විද්‍යාව සහ භෞතික විද්‍යාව අත්පොත් හා විෂය සම්පත් පොත්.","url":"https://nie.lk/showom","subjects":["all"],"type":"books","medium":"en","tags":"biology chemistry physics resource materials handbook practical ජීව විද්‍යාව රසායන විද්‍යාව භෞතික විද්‍යාව සම්පත් පොත් ප්‍රායෝගික"},{"id":"biology-si","en":"A/L Biology Practical Instructional Manual · Sinhala","si":"උසස් පෙළ ජීව විද්‍යාව ප්‍රායෝගික උපදෙස් අත්පොත · සිංහල","detail_en":"Direct NIE PDF · Practical activities and laboratory guidance for A/L Biology. Check the syllabus edition shown in the document.","detail_si":"NIE වෙතින් සෘජු PDF · උසස් පෙළ ජීව විද්‍යාවට අදාළ ප්‍රායෝගික ක්‍රියාකාරකම් හා විද්‍යාගාර මාර්ගෝපදේශය. ලේඛනයේ විෂය නිර්දේශ සංස්කරණය පරීක්ෂා කරන්න.","url":"https://www.nie.lk/pdffiles/other/salpim17.pdf","subjects":["biology"],"type":"practical","medium":"si","tags":"biology practical laboratory experiment ජීව විද්‍යාව ජීව විද්‍යා ප්‍රායෝගික පරීක්ෂණ විද්‍යාගාර"},{"id":"biology-en","en":"A/L Biology Practical Handbook · English","si":"උසස් පෙළ ජීව විද්‍යාව ප්‍රායෝගික අත්පොත · ඉංග්‍රීසි","detail_en":"Direct National Institute of Education PDF · Biology laboratory practical handbook.","detail_si":"ජාතික අධ්‍යාපන ආයතනයේ සෘජු PDF · ජීව විද්‍යාගාර ප්‍රායෝගික අත්පොත.","url":"https://nie.lk/pdffiles/other/eALOM%20Biology%20Practical%20Handbook.pdf","subjects":["biology"],"type":"practical","medium":"en","tags":"biology practical laboratory experiment ජීව විද්‍යාව ප්‍රායෝගික පරීක්ෂණ"},{"id":"chemistry-si","en":"A/L Chemistry Practical Instructional Manual · Sinhala","si":"උසස් පෙළ රසායන විද්‍යාව ප්‍රායෝගික උපදෙස් අත්පොත · සිංහල","detail_en":"Direct NIE PDF · Chemistry practical manual. Verify the edition against your current syllabus.","detail_si":"NIE වෙතින් සෘජු PDF · රසායන විද්‍යාව ප්‍රායෝගික අත්පොත. ඔබේ වත්මන් විෂය නිර්දේශය සමඟ සංස්කරණය ගළපන්න.","url":"https://www.nie.lk/pdffiles/other/salpim18.pdf","subjects":["chemistry"],"type":"practical","medium":"si","tags":"chemistry practical experiments laboratory රසායන විද්‍යාව රසායනික ප්‍රායෝගික පරීක්ෂණ විද්‍යාගාර"},{"id":"chemistry-en","en":"A/L Chemistry Practical Handbook · English","si":"උසස් පෙළ රසායන විද්‍යාව ප්‍රායෝගික අත්පොත · ඉංග්‍රීසි","detail_en":"Direct National Institute of Education PDF · Chemistry practical handbook.","detail_si":"ජාතික අධ්‍යාපන ආයතනයේ සෘජු PDF · රසායන විද්‍යා ප්‍රායෝගික අත්පොත.","url":"https://nie.lk/pdffiles/other/eALOM%20Chemistry%20Practical%20Handbook.pdf","subjects":["chemistry"],"type":"practical","medium":"en","tags":"chemistry practical experiment laboratory රසායන විද්‍යාව ප්‍රායෝගික පරීක්ෂණ"},{"id":"physics-si","en":"A/L Physics Practical Instructional Manual · Sinhala","si":"උසස් පෙළ භෞතික විද්‍යාව ප්‍රායෝගික උපදෙස් අත්පොත · සිංහල","detail_en":"Direct NIE PDF · Physics practical manual. Check the syllabus edition shown in the document.","detail_si":"NIE වෙතින් සෘජු PDF · භෞතික විද්‍යාව ප්‍රායෝගික අත්පොත. ලේඛනයේ දක්වා ඇති විෂය නිර්දේශ සංස්කරණය බලන්න.","url":"https://www.nie.lk/pdffiles/other/salpim19.pdf","subjects":["physics"],"type":"practical","medium":"si","tags":"physics practical laboratory experiment භෞතික විද්‍යාව භෞතික ප්‍රායෝගික පරීක්ෂණ විද්‍යාගාර"},{"id":"physics-en","en":"A/L Physics Practical Handbook · English (2017 syllabus)","si":"උසස් පෙළ භෞතික විද්‍යාව ප්‍රායෝගික අත්පොත · ඉංග්‍රීසි (2017 විෂය නිර්දේශය)","detail_en":"Direct NIE PDF · The handbook states it applies to the syllabus effective from 2017; compare it with your syllabus.","detail_si":"NIE වෙතින් සෘජු PDF · 2017 සිට ක්‍රියාත්මක විෂය නිර්දේශය සඳහා බව අත්පොතේ සඳහන්. ඔබේ විෂය නිර්දේශය සමඟ සසඳන්න.","url":"https://nie.lk/pdffiles/other/eALOM%20PysicsPracBook.pdf","subjects":["physics"],"type":"practical","medium":"en","tags":"physics practical laboratory experiment 2017 syllabus භෞතික විද්‍යාව ප්‍රායෝගික පරීක්ෂණ"},{"id":"chemistry-resource-en","en":"Chemistry Resource Book · General & Inorganic (Units 1, 2, 3 & 6)","si":"රසායන විද්‍යා සම්පත් පොත · සාමාන්‍ය හා අකාබනික (ඒකක 1, 2, 3 සහ 6)","detail_en":"Direct NIE English PDF · Grade 12 Chemistry Resource Book; this volume covers Units 1, 2, 3 and 6.","detail_si":"NIE ඉංග්‍රීසි සෘජු PDF · 12 ශ්‍රේණිය රසායන විද්‍යා සම්පත් පොත; මෙම වෙළුමෙන් ඒකක 1, 2, 3 සහ 6 ආවරණය වේ.","url":"https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2012-%20Chemistry%20Resource%20Book-%20General%20%26%20Inorganic%20Chemistry%20%28Unit%201%2C%202%2C%203%20%26%206%29-%20English.pdf","subjects":["chemistry"],"type":"books","medium":"en","tags":"chemistry resource book general inorganic units 1 2 3 6 රසායන විද්‍යාව සම්පත් පොත අකාබනික"},{"id":"nie-syllabus","en":"Official A/L syllabus selector","si":"නිල උසස් පෙළ විෂය නිර්දේශ තේරීම","detail_en":"National Institute of Education · Select subject and medium to locate official syllabi.","detail_si":"ජාතික අධ්‍යාපන ආයතනය · නිල විෂය නිර්දේශය සොයාගැනීමට විෂයය සහ මාධ්‍යය තෝරන්න.","url":"https://nie.lk/selesyll","subjects":["all"],"type":"syllabus","medium":"both","tags":"syllabus curriculum biology chemistry physics විෂය නිර්දේශ ජීව විද්‍යාව රසායන විද්‍යාව භෞතික විද්‍යාව"},{"id":"nie-guide-si","en":"NIE A/L Teachers’ Guides · Sinhala medium","si":"NIE උසස් පෙළ ගුරු මාර්ගෝපදේශ · සිංහල මාධ්‍යය","detail_en":"Official NIE guide selector · Choose the relevant grade, subject and medium.","detail_si":"NIE නිල මාර්ගෝපදේශ තේරීම · අදාළ ශ්‍රේණිය, විෂයය සහ මාධ්‍යය තෝරන්න.","url":"https://www.nie.lk/seletguide2","subjects":["all"],"type":"syllabus","medium":"si","tags":"teacher guide syllabus biology chemistry physics ගුරු මාර්ගෝපදේශ විෂය නිර්දේශ"},{"id":"nie-guide-en","en":"NIE A/L Teachers’ Guides · English medium","si":"NIE උසස් පෙළ ගුරු මාර්ගෝපදේශ · ඉංග්‍රීසි මාධ්‍යය","detail_en":"Official NIE guide selector · Choose the relevant grade, subject and medium.","detail_si":"NIE නිල මාර්ගෝපදේශ තේරීම · අදාළ ශ්‍රේණිය, විෂයය සහ මාධ්‍යය තෝරන්න.","url":"https://nie.lk/seletguide","subjects":["all"],"type":"syllabus","medium":"en","tags":"teacher guide syllabus biology chemistry physics ගුරු මාර්ගෝපදේශ විෂය නිර්දේශ"}];
 
-const $=id=>document.getElementById(id);let chosenMedium='all';
+const $=id=>document.getElementById(id);
+const STORAGE={saved:'braindock.resource.saved.v1',recent:'braindock.resource.recent.v1'};
+let chosenMedium='all',activeView='all',sortMode='default';
 const typeNames={en:{papers:'Past papers',practical:'Practical guide',books:'Resource book',syllabus:'Syllabus / guides'},si:{papers:'පසුගිය ප්‍රශ්න පත්‍ර',practical:'ප්‍රායෝගික අත්පොත',books:'සම්පත් පොත',syllabus:'විෂය නිර්දේශ / මාර්ගෝපදේශ'}};
+function readIds(key){try{const value=JSON.parse(localStorage.getItem(key));return Array.isArray(value)?value.filter(x=>typeof x==='string'&&MATERIALS.some(m=>m.id===x)):[];}catch(e){return[];}}
+let savedIds=readIds(STORAGE.saved),recentIds=readIds(STORAGE.recent);
+function persist(){try{localStorage.setItem(STORAGE.saved,JSON.stringify(savedIds));localStorage.setItem(STORAGE.recent,JSON.stringify(recentIds));}catch(e){}}
 function localized(m){return window.BRAINDOCK_LANG==='si'?m.si:m.en;}
-function renderResources(){const query=$('resourceQuery').value.trim().toLocaleLowerCase(),subject=$('resourceSubject').value,type=$('resourceType').value,lang=window.BRAINDOCK_LANG||'en';const filtered=MATERIALS.filter(item=>{const text=(item.en+' '+item.si+' '+item.detail_en+' '+item.detail_si+' '+item.tags).toLocaleLowerCase();return (!query||text.includes(query))&&(subject==='all'||item.subjects.includes('all')||item.subjects.includes(subject))&&(type==='all'||item.type===type)&&(chosenMedium==='all'||item.medium==='both'||item.medium===chosenMedium);});const wrap=$('resourceResults');wrap.replaceChildren();$('resourceCount').textContent=lang==='si'?`සම්පත් ${filtered.length}ක් · නිල අධ්‍යාපන මූලාශ්‍ර`:`${filtered.length} resources · official education sources`;document.querySelectorAll('[data-medium]').forEach((b,i)=>b.textContent=lang==='si'?['සියල්ල','සිංහල','ඉංග්‍රීසි'][i]:['All','සිංහල','English'][i]);if(!filtered.length){const empty=document.createElement('div');empty.className='resource-empty';empty.textContent=lang==='si'?'ගැළපෙන සම්පත් හමු වුණේ නැහැ. වෙනත් වචනයක් හෝ filter එකක් උත්සාහ කරන්න.':'No matching materials. Try another keyword or filter.';wrap.appendChild(empty);return;}filtered.forEach((item,index)=>{const a=document.createElement('a');a.className='resource-card';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.type=item.type;a.style.animationDelay=Math.min(index*35,245)+'ms';const icon=document.createElement('span');icon.className='resource-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.type==='papers'?'▤':item.type==='practical'?'⚗':item.type==='syllabus'?'⌘':'▧';const info=document.createElement('span');info.className='resource-info';const title=document.createElement('span');title.className='resource-card-title';title.textContent=localized(item);const detail=document.createElement('span');detail.className='resource-card-detail';detail.textContent=lang==='si'?item.detail_si:item.detail_en;const tags=document.createElement('span');tags.className='resource-tags';const mediumLabel=item.medium==='si'?'සිංහල':item.medium==='en'?'English':(lang==='si'?'මාධ්‍ය දෙකම':'Sinhala & English');[typeNames[lang][item.type],mediumLabel].forEach(txt=>{const tag=document.createElement('span');tag.className='resource-tag';tag.textContent=txt;tags.appendChild(tag);});info.append(title,detail,tags);const go=document.createElement('span');go.className='resource-open';go.setAttribute('aria-hidden','true');go.textContent='↗';a.append(icon,info,go);wrap.appendChild(a);});}
-$('resourceSearch').addEventListener('submit',e=>{e.preventDefault();renderResources();});$('resourceQuery').addEventListener('input',renderResources);$('resourceSubject').addEventListener('change',renderResources);$('resourceType').addEventListener('change',renderResources);document.querySelectorAll('[data-medium]').forEach(b=>b.addEventListener('click',()=>{chosenMedium=b.dataset.medium;document.querySelectorAll('[data-medium]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderResources();}));window.bdRenderResources=renderResources;renderResources();
+function updateResourceControls(lang){
+  const si=lang==='si';
+  $('resourceViewAll').textContent=si?'සියලු සම්පත්':'All resources';
+  $('resourceViewSaved').firstChild.textContent=si?'සුරැකි සම්පත් ':'Saved ';
+  $('resourceViewRecent').textContent=si?'මෑතකදී විවෘත කළ':'Recently opened';
+  $('resourceSavedCount').textContent=savedIds.length;
+  $('resourceSort').options[0].textContent=si?'නිර්දේශිත':'Recommended';
+  $('resourceSort').options[1].textContent=si?'අකාරාදීව (A–Z)':'A–Z';
+  $('resourceSort').options[2].textContent=si?'අකාරාදීව (Z–A)':'Z–A';
+  $('resourceReset').textContent=si?'පෙරහන් ඉවත් කරන්න':'Reset filters';
+  document.querySelectorAll('[data-resource-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.resourceView===activeView)));
+}
+function resetResourceFilters(){
+  $('resourceQuery').value='';$('resourceSubject').value='all';$('resourceType').value='all';$('resourceSort').value='default';
+  chosenMedium='all';sortMode='default';activeView='all';
+  document.querySelectorAll('[data-medium]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.medium==='all')));
+  renderResources();$('resourceQuery').focus();
+}
+function makeResourceCard(item,index,lang){
+  const si=lang==='si',saved=savedIds.includes(item.id),card=document.createElement('article');
+  card.className='resource-card';card.dataset.type=item.type;card.dataset.saved=String(saved);card.style.animationDelay=Math.min(index*35,245)+'ms';
+  const link=document.createElement('a');link.className='resource-card-main';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',(si?'සම්පත විවෘත කරන්න: ':'Open resource: ')+localized(item));
+  link.addEventListener('click',()=>{recentIds=[item.id,...recentIds.filter(id=>id!==item.id)].slice(0,15);persist();updateResourceControls(lang);});
+  const icon=document.createElement('span');icon.className='resource-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.type==='papers'?'▤':item.type==='practical'?'⚗':item.type==='syllabus'?'⌘':'▧';
+  const info=document.createElement('span');info.className='resource-info';
+  const title=document.createElement('span');title.className='resource-card-title';title.textContent=localized(item);
+  const detail=document.createElement('span');detail.className='resource-card-detail';detail.textContent=si?item.detail_si:item.detail_en;
+  const tags=document.createElement('span');tags.className='resource-tags';
+  const mediumLabel=item.medium==='si'?'සිංහල':item.medium==='en'?'English':(si?'මාධ්‍ය දෙකම':'Sinhala & English');
+  [typeNames[lang][item.type],mediumLabel].forEach(txt=>{const tag=document.createElement('span');tag.className='resource-tag';tag.textContent=txt;tags.appendChild(tag);});
+  info.append(title,detail,tags);const go=document.createElement('span');go.className='resource-open';go.setAttribute('aria-hidden','true');go.textContent='↗';link.append(icon,info,go);
+  const save=document.createElement('button');save.className='resource-save';save.type='button';save.textContent=saved?'♥':'♡';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?(si?'සුරැකි සම්පත් වලින් ඉවත් කරන්න':'Remove from saved resources'):(si?'සම්පත සුරකින්න':'Save resource'));save.title=save.getAttribute('aria-label');
+  save.addEventListener('click',()=>{if(savedIds.includes(item.id))savedIds=savedIds.filter(id=>id!==item.id);else savedIds=[item.id,...savedIds];persist();renderResources();});
+  card.append(link,save);return card;
+}
+function renderResources(){
+  const query=$('resourceQuery').value.trim().toLocaleLowerCase(),subject=$('resourceSubject').value,type=$('resourceType').value,lang=window.BRAINDOCK_LANG||'en',si=lang==='si';
+  let filtered=MATERIALS.filter(item=>{
+    const text=(item.en+' '+item.si+' '+item.detail_en+' '+item.detail_si+' '+item.tags).toLocaleLowerCase();
+    return (!query||text.includes(query))&&(subject==='all'||item.subjects.includes('all')||item.subjects.includes(subject))&&(type==='all'||item.type===type)&&(chosenMedium==='all'||item.medium==='both'||item.medium===chosenMedium);
+  });
+  if(activeView==='saved')filtered=filtered.filter(item=>savedIds.includes(item.id));
+  if(activeView==='recent')filtered=filtered.filter(item=>recentIds.includes(item.id)).sort((a,b)=>recentIds.indexOf(a.id)-recentIds.indexOf(b.id));
+  if(sortMode==='az')filtered.sort((a,b)=>localized(a).localeCompare(localized(b)));
+  else if(sortMode==='za')filtered.sort((a,b)=>localized(b).localeCompare(localized(a)));
+  else if(query){const score=item=>{const title=(item.en+' '+item.si).toLocaleLowerCase(),terms=query.split(/\s+/).filter(Boolean);return terms.reduce((n,t)=>n+(title.includes(t)?4:0)+((item.tags||'').toLocaleLowerCase().includes(t)?2:0),0);};filtered.sort((a,b)=>score(b)-score(a));}
+  const wrap=$('resourceResults');wrap.replaceChildren();
+  $('resourceCount').textContent=si?`සම්පත් ${filtered.length} / ${MATERIALS.length}ක් · සුරැකි ${savedIds.length}ක්`:`${filtered.length} of ${MATERIALS.length} resources · ${savedIds.length} saved`;
+  document.querySelectorAll('[data-medium]').forEach((b,i)=>b.textContent=si?['සියල්ල','සිංහල','ඉංග්‍රීසි'][i]:['All','සිංහල','English'][i]);
+  updateResourceControls(lang);
+  if(!filtered.length){
+    const empty=document.createElement('div');empty.className='resource-empty';
+    const message=document.createElement('p');
+    message.textContent=activeView==='saved'?(si?'තවම සුරැකි සම්පත් නැහැ. අවශ්‍ය සම්පතක ♡ සලකුණ ඔබන්න.':'No saved resources yet. Press ♡ on a resource to bookmark it.'):
+      activeView==='recent'?(si?'මෑතකදී විවෘත කළ සම්පත් මෙහි පෙන්වයි.':'Resources you open will appear here.'):
+      (si?'ගැළපෙන සම්පත් හමු වුණේ නැහැ. සෙවුම හෝ පෙරහන් වෙනස් කරන්න.':'No matching materials. Try another keyword or filter.');
+    const reset=document.createElement('button');reset.type='button';reset.className='resource-reset resource-reset-empty';reset.textContent=si?'සියලු සම්පත් පෙන්වන්න':'Show all resources';reset.addEventListener('click',resetResourceFilters);
+    empty.append(message,reset);wrap.appendChild(empty);return;
+  }
+  filtered.forEach((item,index)=>wrap.appendChild(makeResourceCard(item,index,lang)));
+}
+$('resourceSearch').addEventListener('submit',e=>{e.preventDefault();renderResources();});
+$('resourceQuery').addEventListener('input',renderResources);
+$('resourceSubject').addEventListener('change',renderResources);
+$('resourceType').addEventListener('change',renderResources);
+$('resourceSort').addEventListener('change',e=>{sortMode=e.target.value;renderResources();});
+$('resourceReset').addEventListener('click',resetResourceFilters);
+document.querySelectorAll('[data-resource-view]').forEach(b=>b.addEventListener('click',()=>{activeView=b.dataset.resourceView;renderResources();}));
+document.querySelectorAll('[data-medium]').forEach(b=>b.addEventListener('click',()=>{chosenMedium=b.dataset.medium;document.querySelectorAll('[data-medium]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderResources();}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('resourceQuery').focus();$('resourceQuery').select();}});
+window.bdRenderResources=renderResources;renderResources();
 })();
 </script>
 
@@ -2410,9 +2971,9 @@ $('resourceSearch').addEventListener('submit',e=>{e.preventDefault();renderResou
 <script>
 (function(){
 'use strict';
-const dict={en:{toggle:'සිංහල',toggleLabel:'Switch language to Sinhala',tagline:'The Education Platform',live:'Your study space',kicker:'THE COUNTDOWN TO YOUR NEXT CHAPTER',title:'Make every moment <em>matter.</em>',subtitle:'A/L Examination 2027 &nbsp; / &nbsp; <strong>03 August · 12:00 AM</strong><br>Your target date. Your pace. Your next chapter.',days:['Days','Hours','Minutes','Seconds'],timezone:'Exam · Sri Lanka (UTC+05:30)',celebrate:'🎉 The moment has arrived',celebrateSub:'August 3rd, 2027 is here.',pomoEyebrow:'01 / FOCUS ROOM',pomoHint:'One session at a time',modes:['Focus','Short break','Long break'],reset:'↺ Reset',settings:'Timer settings',focus:'Focus · min',short:'Short · min',long:'Long · min',saveSettings:'Save & reset timer',sound:'Completion sound',quoteHeading:'02 / A LITTLE PERSPECTIVE',quoteHint:'A fresh perspective every 5 seconds',pause:'Pause',next:'Next →',todoTitle:'A little list, <em>a lighter mind.</em>',todoCaption:'Choose what matters today. The rest can wait.',todoEmpty:'No tasks on the list yet.<small>Add one small thing to begin.</small>',todoFoot:'Your list stays on this device',calTitle:'Make room for what matters.',calSub:'Public holidays and Full Moon Poya days · 2026–2027',poya:'Poya',holiday:'Public holiday',today:'Today',dayEyebrow:'A DAY TO REMEMBER',noEvent:'No public holiday listed for this day. A lovely day to focus.',calSources:'Holiday dates follow the <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026" target="_blank" rel="noopener noreferrer">Central Bank 2026 list</a> and <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027" target="_blank" rel="noopener noreferrer">2027 Gazette holiday list</a>.',footer:'Stay present. Keep becoming.',finderEyebrow:'02 / A/L SCIENCE RESOURCE FINDER',finderTitle:'Your A/L science resource desk.',finderIntro:'Search a curated collection of official Sri Lankan study materials in Sinhala and English.',official:'OFFICIAL SOURCES',searchPlaceholder:'Try Biology, Physics practical, chemistry, past papers…',search:'Search',subjectAll:'All science subjects',typeAll:'All materials',types:['Past papers','Practical guides','Resource books','Syllabus & guides'],resourceCount:'Official study materials',destHint:'Opens the source destination ↗',resourceNote:'Handbook editions can differ. Check the syllabus year printed inside each document.',year: 'Year'},si:{toggle:'English',toggleLabel:'Switch language to English',tagline:'අධ්‍යාපන වේදිකාව',live:'ඔබේ අධ්‍යයන අවකාශය',kicker:'ඔබේ ඉදිරි ගමනට ඉතිරි කාලය',title:'සෑම මොහොතක්ම <em>වටිනා කරගන්න.</em>',subtitle:'උසස් පෙළ විභාගය 2027 &nbsp; / &nbsp; <strong>අගෝස්තු 03 · පෙ.ව. 12:00</strong><br>ඔබේ ඉලක්ක දිනය. ඔබේ වේගය. ඔබේ ඉදිරි ගමන.',days:['දින','පැය','මිනිත්තු','තත්පර'],timezone:'විභාගය · ශ්‍රී ලංකා වේලාව (UTC+05:30)',celebrate:'🎉 ඒ මොහොත පැමිණ ඇත',celebrateSub:'2027 අගෝස්තු 03 අදයි.',pomoEyebrow:'01 / අවධානය යොමු කරන ඉඩ',pomoHint:'එක් වරකට එක් සැසියක්',modes:['අවධානය','කෙටි විවේකය','දිගු විවේකය'],reset:'↺ නැවත සකසන්න',settings:'ටයිමරයේ සැකසුම්',focus:'අවධානය · මිනිත්තු',short:'කෙටි විවේකය · මිනිත්තු',long:'දිගු විවේකය · මිනිත්තු',saveSettings:'සුරකින්න සහ නැවත සකසන්න',sound:'අවසන් වන විට හඬක්',quoteHeading:'02 / කුඩා ආශ්වාදයක්',quoteHint:'තත්පර 5කට වරක් අලුත් අදහසක්',pause:'විරාමය',next:'ඊළඟ →',todoTitle:'කුඩා ලැයිස්තුවක්, <em>සැහැල්ලු සිතක්.</em>',todoCaption:'අද වැදගත් දේ තෝරන්න. ඉතිරිය පසුව කළ හැකියි.',todoEmpty:'තවම කාර්ය ලැයිස්තුවක් නැහැ.<small>පටන්ගන්න එක කුඩා කාර්යයක් එක් කරන්න.</small>',todoFoot:'ඔබගේ ලැයිස්තුව මෙම උපාංගයේ සුරැකේ',calTitle:'වැදගත් දේවල් සඳහා ඉඩ තබාගන්න.',calSub:'රජයේ නිවාඩු සහ පුර පසළොස්වක පෝය දින · 2026–2027',poya:'පෝය දිනය',holiday:'රජයේ නිවාඩු',today:'අද',dayEyebrow:'මතක තබාගත යුතු දිනයක්',noEvent:'අදට රජයේ නිවාඩුවක් සටහන් කර නැහැ. පාඩම් කරන්න හොඳ දවසක්.',calSources:'නිවාඩු දින සඳහා <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026" target="_blank" rel="noopener noreferrer">2026 මහ බැංකු ලැයිස්තුව</a> සහ <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027" target="_blank" rel="noopener noreferrer">2027 ගැසට් නිවේදනය</a> භාවිතා කර ඇත.',footer:'මේ මොහොතේ ඉන්න. ඉදිරියට යන්න.',finderEyebrow:'02 / උසස් පෙළ විද්‍යා සම්පත් සෙවුම',finderTitle:'උසස් පෙළ විද්‍යාවට අවශ්‍ය සම්පත්.',finderIntro:'සිංහල සහ ඉංග්‍රීසි නිල ශ්‍රී ලාංකික අධ්‍යයන සම්පත් එකතුවකින් සොයන්න.',official:'නිල මූලාශ්‍ර',searchPlaceholder:'ජීව විද්‍යාව, භෞතික විද්‍යාව practical, රසායන විද්‍යාව, past papers…',search:'සොයන්න',subjectAll:'සියලු විද්‍යා විෂයයන්',typeAll:'සියලු සම්පත්',types:['පසුගිය ප්‍රශ්න පත්‍ර','ප්‍රායෝගික මාර්ගෝපදේශ','සම්පත් පොත්','විෂය නිර්දේශ / මාර්ගෝපදේශ'],resourceCount:'නිල අධ්‍යයන සම්පත්',destHint:'මූලාශ්‍රයට පිවිසෙන්න ↗',resourceNote:'අත්පොත්වල සංස්කරණ වෙනස් විය හැක. ලේඛනයේ සඳහන් විෂය නිර්දේශ වර්ෂය පරීක්ෂා කරන්න.',year:'වර්ෂය'}};
+const dict={en:{toggle:'සිංහල',toggleLabel:'Switch language to Sinhala',tagline:'The Education Platform',live:'Your study space',kicker:'THE COUNTDOWN TO YOUR NEXT CHAPTER',title:'Make every moment <em>matter.</em>',subtitle:'A/L Examination 2027 &nbsp; / &nbsp; <strong>03 August · 12:00 AM</strong><br>Your target date. Your pace. Your next chapter.',days:['Days','Hours','Minutes','Seconds'],timezone:'Exam · Sri Lanka (UTC+05:30)',celebrate:'🎉 The moment has arrived',celebrateSub:'August 3rd, 2027 is here.',pomoEyebrow:'01 / FOCUS ROOM',pomoHint:'One session at a time',modes:['Focus','Short break','Long break'],reset:'↺ Reset',settings:'Timer settings',settingsSub:'Set a rhythm that works for you',focus:'Focus · min',short:'Short · min',long:'Long · min',saveSettings:'Save & reset timer',sound:'Completion sound',quoteHeading:'02 / A LITTLE PERSPECTIVE',quoteHint:'A fresh perspective every 5 seconds',pause:'Pause',next:'Next →',todoTitle:'A little list, <em>a lighter mind.</em>',todoCaption:'Choose what matters today. The rest can wait.',todoEmpty:'No tasks on the list yet.<small>Add one small thing to begin.</small>',todoFoot:'Your list stays on this device',calTitle:'Make room for what matters.',calSub:'Public holidays and Full Moon Poya days · 2026–2027',poya:'Poya',holiday:'Public holiday',today:'Today',dayEyebrow:'A DAY TO REMEMBER',noEvent:'No public holiday listed for this day. A lovely day to focus.',calSources:'Holiday dates follow the <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026" target="_blank" rel="noopener noreferrer">Central Bank 2026 list</a> and <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027" target="_blank" rel="noopener noreferrer">2027 Gazette holiday list</a>.',footer:'Stay present. Keep becoming.',finderEyebrow:'02 / A/L SCIENCE RESOURCE FINDER',finderTitle:'Your A/L science resource desk.',finderIntro:'Search a curated collection of official Sri Lankan study materials in Sinhala and English.',official:'OFFICIAL SOURCES',searchPlaceholder:'Try Biology, Physics practical, chemistry, past papers…',search:'Search',subjectAll:'All science subjects',typeAll:'All materials',types:['Past papers','Practical guides','Resource books','Syllabus & guides'],resourceCount:'Official study materials',destHint:'Opens the source destination ↗',resourceNote:'Handbook editions can differ. Check the syllabus year printed inside each document.',year: 'Year'},si:{toggle:'English',toggleLabel:'Switch language to English',tagline:'අධ්‍යාපන වේදිකාව',live:'ඔබේ අධ්‍යයන අවකාශය',kicker:'ඔබේ ඉදිරි ගමනට ඉතිරි කාලය',title:'සෑම මොහොතක්ම <em>වටිනා කරගන්න.</em>',subtitle:'උසස් පෙළ විභාගය 2027 &nbsp; / &nbsp; <strong>අගෝස්තු 03 · පෙ.ව. 12:00</strong><br>ඔබේ ඉලක්ක දිනය. ඔබේ වේගය. ඔබේ ඉදිරි ගමන.',days:['දින','පැය','මිනිත්තු','තත්පර'],timezone:'විභාගය · ශ්‍රී ලංකා වේලාව (UTC+05:30)',celebrate:'🎉 ඒ මොහොත පැමිණ ඇත',celebrateSub:'2027 අගෝස්තු 03 අදයි.',pomoEyebrow:'01 / අවධානය යොමු කරන ඉඩ',pomoHint:'එක් වරකට එක් සැසියක්',modes:['අවධානය','කෙටි විවේකය','දිගු විවේකය'],reset:'↺ නැවත සකසන්න',settings:'ටයිමරයේ සැකසුම්',settingsSub:'ඔබට ගැළපෙන කාල රටාව සකසන්න',focus:'අවධානය · මිනිත්තු',short:'කෙටි විවේකය · මිනිත්තු',long:'දිගු විවේකය · මිනිත්තු',saveSettings:'සුරකින්න සහ නැවත සකසන්න',sound:'අවසන් වන විට හඬක්',quoteHeading:'02 / කුඩා ආශ්වාදයක්',quoteHint:'තත්පර 5කට වරක් අලුත් අදහසක්',pause:'විරාමය',next:'ඊළඟ →',todoTitle:'කුඩා ලැයිස්තුවක්, <em>සැහැල්ලු සිතක්.</em>',todoCaption:'අද වැදගත් දේ තෝරන්න. ඉතිරිය පසුව කළ හැකියි.',todoEmpty:'තවම කාර්ය ලැයිස්තුවක් නැහැ.<small>පටන්ගන්න එක කුඩා කාර්යයක් එක් කරන්න.</small>',todoFoot:'ඔබගේ ලැයිස්තුව මෙම උපාංගයේ සුරැකේ',calTitle:'වැදගත් දේවල් සඳහා ඉඩ තබාගන්න.',calSub:'රජයේ නිවාඩු සහ පුර පසළොස්වක පෝය දින · 2026–2027',poya:'පෝය දිනය',holiday:'රජයේ නිවාඩු',today:'අද',dayEyebrow:'මතක තබාගත යුතු දිනයක්',noEvent:'අදට රජයේ නිවාඩුවක් සටහන් කර නැහැ. පාඩම් කරන්න හොඳ දවසක්.',calSources:'නිවාඩු දින සඳහා <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026" target="_blank" rel="noopener noreferrer">2026 මහ බැංකු ලැයිස්තුව</a> සහ <a href="https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027" target="_blank" rel="noopener noreferrer">2027 ගැසට් නිවේදනය</a> භාවිතා කර ඇත.',footer:'මේ මොහොතේ ඉන්න. ඉදිරියට යන්න.',finderEyebrow:'02 / උසස් පෙළ විද්‍යා සම්පත් සෙවුම',finderTitle:'උසස් පෙළ විද්‍යාවට අවශ්‍ය සම්පත්.',finderIntro:'සිංහල සහ ඉංග්‍රීසි නිල ශ්‍රී ලාංකික අධ්‍යයන සම්පත් එකතුවකින් සොයන්න.',official:'නිල මූලාශ්‍ර',searchPlaceholder:'ජීව විද්‍යාව, භෞතික විද්‍යාව practical, රසායන විද්‍යාව, past papers…',search:'සොයන්න',subjectAll:'සියලු විද්‍යා විෂයයන්',typeAll:'සියලු සම්පත්',types:['පසුගිය ප්‍රශ්න පත්‍ර','ප්‍රායෝගික මාර්ගෝපදේශ','සම්පත් පොත්','විෂය නිර්දේශ / මාර්ගෝපදේශ'],resourceCount:'නිල අධ්‍යයන සම්පත්',destHint:'මූලාශ්‍රයට පිවිසෙන්න ↗',resourceNote:'අත්පොත්වල සංස්කරණ වෙනස් විය හැක. ලේඛනයේ සඳහන් විෂය නිර්දේශ වර්ෂය පරීක්ෂා කරන්න.',year:'වර්ෂය'}};
 const $=s=>document.querySelector(s);const set=(selector,value,html=false)=>{const e=$(selector);if(e){if(html)e.innerHTML=value;else e.textContent=value;}};
-function setLang(next){const l=next==='si'?'si':'en',d=dict[l];window.BRAINDOCK_LANG=l;document.documentElement.lang=l;try{localStorage.setItem('braindock.language',l);}catch(e){}$('langToggle').textContent=d.toggle;$('langToggle').setAttribute('aria-label',d.toggleLabel);set('.brand-tagline',d.tagline);set('.live-pill',d.live);const kicker=$('.hero .kicker');if(kicker&&kicker.lastChild)kicker.lastChild.textContent=d.kicker;set('.hero h1.title',d.title,true);set('.hero .subtitle',d.subtitle,true);document.querySelectorAll('.group__label').forEach((el,i)=>el.textContent=d.days[i]);set('#timezoneChip',d.timezone);set('#celebrate .celebrate__title',d.celebrate);set('#celebrate .celebrate__sub',d.celebrateSub);set('#pomoTitle',d.pomoEyebrow);set('.section-head span',d.pomoHint);document.querySelectorAll('[data-mode]').forEach((el,i)=>el.textContent=d.modes[i]);set('#pomoReset',d.reset);set('.settings summary',d.settings);document.querySelectorAll('.settings-form label').forEach((el,i)=>{const input=el.querySelector('input');if(input)el.firstChild.textContent=[d.focus,d.short,d.long][i];});set('.settings-form button',d.saveSettings);const sound=$('.sound-label');if(sound&&sound.lastChild)sound.lastChild.textContent=' '+d.sound;set('#inspirationTitle',d.quoteHeading);set('#quoteHint',d.quoteHint);const paused=$('#quotePause').getAttribute('aria-pressed')==='true';set('#quotePause',paused?(l==='si'?'නැවත අරඹන්න':'Resume'):d.pause);$('#quotePause').setAttribute('aria-label',l==='si'?(paused?'ස්වයංක්‍රීය උපුටා දැක්වීම් නැවත අරඹන්න':'ස්වයංක්‍රීය උපුටා දැක්වීම් නවත්වන්න'):(paused?'Resume automatic quotes':'Pause automatic quotes'));set('#quoteNext',d.next);set('#todoTitle',d.todoTitle,true);set('.todo-caption',d.todoCaption);set('#todoEmpty',d.todoEmpty,true);set('#todoFootLabel',d.todoFoot);set('#calendarTitle',d.calTitle);set('.calendar-subtitle',d.calSub);document.querySelectorAll('.calendar-legend span').forEach((el,i)=>{const text=[d.poya,d.holiday,d.today][i],dot=el.querySelector('i');el.textContent='';if(dot)el.appendChild(dot);el.appendChild(document.createTextNode(text));});set('.details-eyebrow',d.dayEyebrow);set('#calNoEvents',d.noEvent);set('.calendar-source',d.calSources,true);set('.footer-note',d.footer);set('#bdChannelTitle',l==='si'?'BrainDock නිල Telegram නාලිකාව':'BrainDock Official Telegram Channel');set('#bdChannelSub',l==='si'?'අධ්‍යයන යාවත්කාලීන, සම්පත් සහ නිවේදන':'Study updates, resources & announcements');set('#bdCreditLabel',l==='si'?'සංවර්ධනය හා නිර්මාණය':'Developed and Designed By');set('.resource-head .eyebrow',d.finderEyebrow);set('#resourceTitle',d.finderTitle);set('.resource-intro',d.finderIntro);set('.official-seal',d.official);$('#resourceQuery').placeholder=d.searchPlaceholder;const submit=$('.resource-submit');submit.innerHTML=d.search+' <span aria-hidden="true">↗</span>';const subject=$('#resourceSubject');subject.options[0].textContent=d.subjectAll;const type=$('#resourceType');type.options[0].textContent=d.typeAll;[...type.options].slice(1).forEach((o,i)=>o.textContent=d.types[i]);set('#resourceNote',d.resourceNote);document.querySelectorAll('.resource-results-head span:last-child').forEach(el=>el.textContent=d.destHint);document.querySelectorAll('.calendar-source a').forEach((a,i)=>a.setAttribute('aria-label',l==='si'?(i===0?'2026 මහ බැංකු නිවාඩු ලැයිස්තුව බලන්න':'2027 ගැසට් නිවාඩු ලැයිස්තුව බලන්න'):(i===0?'View the Central Bank 2026 holiday list':'View the 2027 Gazette holiday list')));if(window.bdRenderCalendar)window.bdRenderCalendar();if(window.bdRenderResources)window.bdRenderResources();if(window.bdRenderTodo)window.bdRenderTodo();if(window.bdRenderPomodoro)window.bdRenderPomodoro();}
+function setLang(next){const l=next==='si'?'si':'en',d=dict[l];window.BRAINDOCK_LANG=l;document.documentElement.lang=l;try{localStorage.setItem('braindock.language',l);}catch(e){}$('langToggle').textContent=d.toggle;$('langToggle').setAttribute('aria-label',d.toggleLabel);set('.brand-tagline',d.tagline);set('.live-pill',d.live);const kicker=$('.hero .kicker');if(kicker&&kicker.lastChild)kicker.lastChild.textContent=d.kicker;set('.hero h1.title',d.title,true);set('.hero .subtitle',d.subtitle,true);document.querySelectorAll('.group__label').forEach((el,i)=>el.textContent=d.days[i]);set('#timezoneChip',d.timezone);set('#celebrate .celebrate__title',d.celebrate);set('#celebrate .celebrate__sub',d.celebrateSub);set('#pomoTitle',d.pomoEyebrow);set('.section-head span',d.pomoHint);document.querySelectorAll('[data-mode]').forEach((el,i)=>el.textContent=d.modes[i]);set('#pomoReset',d.reset);set('#timerSettingsTitle',d.settings);set('#timerSettingsSub',d.settingsSub);document.querySelectorAll('.settings-form label').forEach((el,i)=>{const input=el.querySelector('input');if(input)el.firstChild.textContent=[d.focus,d.short,d.long][i];});set('#timerSaveLabel',d.saveSettings);set('.settings-overline',l==='si'?'ඔබේ සැසි රටාව':'YOUR SESSION RHYTHM');set('.settings-panel-head h3',l==='si'?'ඔබේ අවධාන චක්‍රය සකසන්න':'Build your focus cycle');set('.settings-local-badge',l==='si'?'මෙම උපාංගයේ සුරැකේ':'Saved on this device');document.querySelectorAll('.settings-preset').forEach((b,i)=>{b.querySelector('span').textContent=l==='si'?(i===0?'සාම්ප්‍රදායික':'ගැඹුරු අවධානය'):(i===0?'Classic':'Deep work');});set('.sound-copy strong',d.sound);set('.sound-copy small',l==='si'?'සැසියක් අවසන් වූ විට මෘදු හඬක්':'A gentle chime when a session ends');set('#timerCenterCaption',l==='si'?'ඉතිරි කාලය':'TIME REMAINING');set('#inspirationTitle',d.quoteHeading);set('#quoteHint',d.quoteHint);const paused=$('#quotePause').getAttribute('aria-pressed')==='true';set('#quotePause',paused?(l==='si'?'නැවත අරඹන්න':'Resume'):d.pause);$('#quotePause').setAttribute('aria-label',l==='si'?(paused?'ස්වයංක්‍රීය උපුටා දැක්වීම් නැවත අරඹන්න':'ස්වයංක්‍රීය උපුටා දැක්වීම් නවත්වන්න'):(paused?'Resume automatic quotes':'Pause automatic quotes'));set('#quoteNext',d.next);set('#todoTitle',d.todoTitle,true);set('.todo-caption',d.todoCaption);set('#todoEmpty',d.todoEmpty,true);set('#todoFootLabel',d.todoFoot);set('#calendarTitle',d.calTitle);set('.calendar-subtitle',d.calSub);document.querySelectorAll('.calendar-legend span').forEach((el,i)=>{const text=[d.poya,d.holiday,d.today][i],dot=el.querySelector('i');el.textContent='';if(dot)el.appendChild(dot);el.appendChild(document.createTextNode(text));});set('.details-eyebrow',d.dayEyebrow);set('#calNoEvents',d.noEvent);set('.calendar-source',d.calSources,true);set('.footer-note',d.footer);set('#bdChannelTitle',l==='si'?'BrainDock නිල Telegram නාලිකාව':'BrainDock Official Telegram Channel');set('#bdChannelSub',l==='si'?'අධ්‍යයන යාවත්කාලීන, සම්පත් සහ නිවේදන':'Study updates, resources & announcements');set('#bdCreditLabel',l==='si'?'සංවර්ධනය හා නිර්මාණය':'Developed and Designed By');set('.resource-head .eyebrow',d.finderEyebrow);set('#resourceTitle',d.finderTitle);set('.resource-intro',d.finderIntro);set('.official-seal',d.official);$('#resourceQuery').placeholder=d.searchPlaceholder;const submit=$('.resource-submit');submit.innerHTML=d.search+' <span aria-hidden="true">↗</span>';const subject=$('#resourceSubject');subject.options[0].textContent=d.subjectAll;const type=$('#resourceType');type.options[0].textContent=d.typeAll;[...type.options].slice(1).forEach((o,i)=>o.textContent=d.types[i]);set('#resourceNote',d.resourceNote);document.querySelectorAll('.resource-results-head span:last-child').forEach(el=>el.textContent=d.destHint);document.querySelectorAll('.calendar-source a').forEach((a,i)=>a.setAttribute('aria-label',l==='si'?(i===0?'2026 මහ බැංකු නිවාඩු ලැයිස්තුව බලන්න':'2027 ගැසට් නිවාඩු ලැයිස්තුව බලන්න'):(i===0?'View the Central Bank 2026 holiday list':'View the 2027 Gazette holiday list')));if(window.bdRenderCalendar)window.bdRenderCalendar();if(window.bdRenderResources)window.bdRenderResources();if(window.bdRenderTodo)window.bdRenderTodo();if(window.bdRenderPomodoro)window.bdRenderPomodoro();}
 let initial='en';try{initial=localStorage.getItem('braindock.language')==='si'?'si':'en';}catch(e){}$('#langToggle').addEventListener('click',()=>setLang(window.BRAINDOCK_LANG==='si'?'en':'si'));window.addEventListener('braindock:language',e=>setLang(e.detail));setLang(initial);
 })();
 </script>
@@ -2427,14 +2988,14 @@ document.body.classList.add('bd2');
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var TARGET=new Date('2027-08-03T00:00:00+05:30');
 
-var SEC=[['top','.hero','Home','මුල් පිටුව','⌂'],['focus','.workspace','Focus','අවධානය','◔'],['resources','.resource-panel','Resources','සම්පත්','▤'],['tasks','.todo-panel','Tasks','කාර්ය','✓'],['calendar','.calendar-panel','Calendar','දින දර්ශනය','▦']];
+var SEC=[['top','.hero','Home','මුල් පිටුව','⌂'],['focus','.workspace','Focus','අවධානය','◔'],['resources','.resource-panel','Resources','සම්පත්','▤'],['tasks','.todo-panel','Tasks','කාර්ය','✓'],['calendar','.calendar-panel','Calendar','දින දර්ශනය','▦'],['about','#about','About','අපි ගැන','ⓘ']];
 /* Move the old page-level anchors to the new section-level navigation targets. */
 var shellRoot=$('.shell');if(shellRoot&&shellRoot.id==='top')shellRoot.removeAttribute('id');
 var oldFocus=$('.pomodoro#focus');if(oldFocus)oldFocus.removeAttribute('id');
 SEC.forEach(function(s){var e=$(s[1]);if(e)e.id=s[0];});
 
-var T={en:{more:'More',tg:'Telegram channel',up:'Back to top',days:'days to A/L 2027',left:'Time left',blurb:'Your study calendar, exam countdown, focus timer and to-do list in one calm place.',explore:'Explore',sources:'Official sources',community:'Community',made:'Developed and designed by',upd:'Last updated 03rd December 2026'},
-si:{more:'තවත්',tg:'Telegram නාලිකාව',up:'ඉහළට',days:'දින උසස් පෙළට',left:'ඉතිරි කාලය',blurb:'ඔබේ අධ්‍යයන දින දර්ශනය, විභාග ගණන් කිරීම, අවධාන ටයිමරය සහ කාර්ය ලැයිස්තුව එකම තැනක.',explore:'සොයන්න',sources:'නිල මූලාශ්‍ර',community:'ප්‍රජාව',made:'සංවර්ධනය හා නිර්මාණය',upd:'අවසන් යාවත්කාලීනය 2026 දෙසැම්බර් 03'}};
+var T={en:{more:'More',tg:'Telegram channel',up:'Back to top',days:'days to A/L 2027',left:'Time left',blurb:'Your study calendar, exam countdown, focus timer and to-do list in one calm place.',explore:'Explore',sources:'Official sources',community:'Community',made:'Developed and designed by',upd:'Last updated 07th December 2026',about:'About'},
+si:{more:'තවත්',tg:'Telegram නාලිකාව',up:'ඉහළට',days:'දින උසස් පෙළට',left:'ඉතිරි කාලය',blurb:'ඔබේ අධ්‍යයන දින දර්ශනය, විභාග ගණන් කිරීම, අවධාන ටයිමරය සහ කාර්ය ලැයිස්තුව එකම තැනක.',explore:'සොයන්න',sources:'නිල මූලාශ්‍ර',community:'ප්‍රජාව',made:'සංවර්ධනය හා නිර්මාණය',upd:'අවසන් යාවත්කාලීනය 2026 දෙසැම්බර් 07',about:'අපි ගැන'}};
 var L=function(){return(document.documentElement.lang==='si')?'si':'en';};
 
 /* build markup */
@@ -2453,12 +3014,12 @@ side.id='bdSide';
 
 var top=document.createElement('button');top.className='bd-top';top.type='button';top.setAttribute('aria-label','Back to top');top.textContent='↑';
 
-var foot=document.createElement('footer');foot.className='bd-footer';
+var foot=document.createElement('footer');foot.className='bd-footer';foot.id='about';
 foot.innerHTML='<div class="bd-fgrid"><div><strong class="f-brand">BrainDock.</strong><p data-t="blurb"></p></div>'+
-'<div><h4 data-t="explore">Explore</h4>'+SEC.map(function(s){return'<a href="#'+s[0]+'" data-i="'+s[0]+'">'+s[2]+'</a>';}).join('')+'</div>'+
+'<div><h4 data-t="explore">Explore</h4>'+SEC.filter(function(s){return s[0]!=='about';}).map(function(s){return'<a href="#'+s[0]+'" data-i="'+s[0]+'">'+s[2]+'</a>';}).join('')+'<a href="#about" data-about-link>About</a></div>'+
 '<div><h4 data-t="sources">Official sources</h4><a href="https://www.doenets.lk/downloads" target="_blank" rel="noopener noreferrer">Dept. of Examinations</a><a href="https://nie.lk" target="_blank" rel="noopener noreferrer">NIE Sri Lanka</a><a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener noreferrer">Central Bank holidays</a></div>'+
-'<div><h4 data-t="community">Community</h4><a href="https://t.me/BrainDock" target="_blank" rel="noopener noreferrer">BrainDock Telegram ↗</a><a href="https://t.me/DinithKumarasinghe" target="_blank" rel="noopener noreferrer">Dinith Kumarasinghe ↗</a></div></div>'+
-'<div class="bd-fbottom"><span><span data-t="made">Developed and designed by</span> <a href="https://t.me/DinithKumarasinghe" target="_blank" rel="noopener noreferrer">Dinith Kumarasinghe</a></span><span data-t="upd">Last updated 03rd December 2026</span></div>';
+'<div><h4 data-t="community">Community</h4><a href="https://t.me/BrainDock" target="_blank" rel="noopener noreferrer">BrainDock Telegram ↗</a><a href="https://t.me/DinithKumarasinghe" target="_blank" rel="noopener noreferrer">Dinith Kumarasinghe ↗</a><a class="bd-feedback-btn" href="https://t.me/BrainDock" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✉</span> Feedback <span aria-hidden="true">↗</span></a></div></div>'+
+'<div class="bd-fbottom"><span><span data-t="made">Developed and designed by</span> <a href="https://t.me/DinithKumarasinghe" target="_blank" rel="noopener noreferrer">Dinith Kumarasinghe</a></span><span data-t="upd">Last updated 07th December 2026</span></div>';
 
 document.body.prepend(prog,scrim,side,nav);
 var shell=$('.shell');if(shell){var oldFoot=$('.footer');if(oldFoot)oldFoot.remove();shell.appendChild(foot);}
@@ -2469,7 +3030,7 @@ var lang=$('#langToggle');if(lang)$('#bdLang').appendChild(lang);
 
 /* labels */
 function labels(){var d=T[L()];$$('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(d[k]){if(k==='more')e.textContent=d.more+' ▾';else e.textContent=d[k];}});
-$$('[data-i]').forEach(function(e){var s=SEC.filter(function(x){return x[0]===e.getAttribute('data-i');})[0];if(s)e.textContent=L()==='si'?s[3]:s[2];});}
+$$('[data-i]').forEach(function(e){var s=SEC.filter(function(x){return x[0]===e.getAttribute('data-i');})[0];if(s)e.textContent=L()==='si'?s[3]:s[2];});$$('[data-about-link]').forEach(function(e){e.textContent=d.about;});}
 labels();if(lang)lang.addEventListener('click',function(){setTimeout(labels,0);});
 
 /* drawer */
@@ -2517,6 +3078,57 @@ if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendC
 /* sidebar countdown */
 function days(){var n=Math.max(0,Math.ceil((TARGET-Date.now())/864e5));var el=$('#bdDays');if(el)el.textContent=n;}
 days();setInterval(days,60000);
+})();
+</script>
+
+
+
+<script>
+/* BrainDock Early Access entry gate */
+(function(){
+  'use strict';
+  var body=document.body,nav=document.querySelector('.bd-nav'),actions=nav&&nav.querySelector('.bd-actions');
+  if(!nav||!actions||document.querySelector('.bd-modal'))return;
+
+  /* The theme switch has been removed; keep the site in its default light theme. */
+  body.removeAttribute('data-bd-theme');
+  try{localStorage.removeItem('braindock.theme');}catch(e){}
+
+  var earlyBtn=document.createElement('button');earlyBtn.type='button';earlyBtn.className='bd-early-btn';earlyBtn.innerHTML='<span aria-hidden="true">✦</span><span class="bd-early-label">Early Access</span>';
+  var menu=actions.querySelector('.bd-menu');
+  if(menu){actions.insertBefore(earlyBtn,menu);}else{actions.append(earlyBtn);}
+
+  /* Keep the actual page behind the welcome gate until Enter is pressed. */
+  var pageNodes=Array.prototype.slice.call(body.children);
+  pageNodes.forEach(function(node){node.setAttribute('inert','');});
+
+  var modal=document.createElement('div');modal.className='bd-modal is-entry';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','bdModalTitle');
+  modal.innerHTML='<div class="bd-modal-card"><button class="bd-modal-close" type="button" aria-label="Close dialog">×</button><div class="bd-modal-mark" aria-hidden="true">✦</div><div class="bd-modal-logo">BrainDock<span>.</span></div><div class="bd-modal-badge"><span class="bd-modal-badge-dot" aria-hidden="true"></span>Early Access</div><div class="bd-modal-eyebrow">THE EDUCATION PLATFORM</div><h2 class="bd-modal-title" id="bdModalTitle">Your study space awaits.</h2><p class="bd-modal-copy">A calmer place to plan, focus and make every study session count.</p><button class="bd-modal-enter" type="button">Enter BrainDock <span aria-hidden="true">↗</span></button><div class="bd-modal-footnote">PLAN YOUR DAY · FOCUS BETTER · KEEP MOVING</div></div>';
+  body.appendChild(modal);
+  var close=modal.querySelector('.bd-modal-close'),enter=modal.querySelector('.bd-modal-enter'),entryMode=true;
+
+  function openModal(asEntry){
+    entryMode=!!asEntry;
+    modal.classList.toggle('is-entry',entryMode);
+    if(entryMode)pageNodes.forEach(function(node){node.setAttribute('inert','');});
+    modal.classList.add('open');body.classList.add('bd-modal-open');
+    (entryMode?enter:close).focus();
+  }
+  function unlockPage(){
+    pageNodes.forEach(function(node){node.removeAttribute('inert');});
+    modal.classList.remove('open','is-entry');body.classList.remove('bd-modal-open');entryMode=false;
+    var target=document.getElementById('top');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function closeModal(){
+    if(entryMode)return;
+    modal.classList.remove('open');body.classList.remove('bd-modal-open');earlyBtn.focus();
+  }
+  earlyBtn.addEventListener('click',function(){openModal(false);});
+  close.addEventListener('click',closeModal);
+  enter.addEventListener('click',function(){if(entryMode)unlockPage();else closeModal();});
+  modal.addEventListener('click',function(e){if(e.target===modal&&!entryMode)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')&&!entryMode)closeModal();});
+  openModal(true);
 })();
 </script>
 
